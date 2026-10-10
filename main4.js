@@ -209,6 +209,7 @@ function parseCSV(csv) {
 }
 
 function parseCSV2(csv) {
+    if (!csv) return [];
     const lines = csv.split('\n');
     const data = [];
 
@@ -216,13 +217,17 @@ function parseCSV2(csv) {
         const line = lines[i].trim();
         if (line) {
             const parts = line.split(',');
-            const name = parts[1].trim();
-            const latitude = parseFloat(parts[2]);
-            const longitude = parseFloat(parts[3]);
-            data.push({ name, location: [latitude, longitude] });
+            // parts[1] や parts[2] が存在するかチェック
+            if (parts.length >= 4 && parts[1]) {
+                const name = parts[1].trim();
+                const latitude = parseFloat(parts[2]);
+                const longitude = parseFloat(parts[3]);
 
-            // castleMapへの登録が必要な場合はここで行う
-            castleMap.set(name, parts[0]);
+                if (name) {
+                    data.push({ name, location: [latitude, longitude] });
+                    castleMap.set(name, parts[0].trim());
+                }
+            }
         }
     }
     return data;
