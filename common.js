@@ -624,7 +624,7 @@ initSidebarToggle();
 
 /* ============================================================
    CastleShared: 共通機能（全ページ共通で読み込む）
-   ①ポータル進捗表示 ③登城×カード突き合わせ ⑤未訪問の地域別表示
+   ①ポータル進捗表示 ⑤未訪問の地域別表示
    ⑥城名検索 ⑦Service Worker登録 をここに一本化する
    ============================================================ */
 (function () {
@@ -671,100 +671,6 @@ initSidebarToggle();
                 show(null);
             }
         });
-    }
-
-    /* ---------- ③ 登城記録 × 城カード 突き合わせ ----------
-       カードは全ての城に発行されているわけではないので、対象は
-       城カードCSVに載っている城だけ。照合は城IDで行い、カードの
-       派生種（71_1 のような枝番）は本体IDに寄せて判定する。 */
-    function baseId(id) {
-        return String(id == null ? "" : id).split("_")[0];
-    }
-
-    function renderCrossCheck() {
-        const panel = document.getElementById("crossCheckPanel");
-        if (!panel) return;
-        const visitKey = panel.getAttribute("data-visit-key");
-        const cardKey = panel.getAttribute("data-card-key");
-        const cardCsv = panel.getAttribute("data-card-csv");
-        if (!visitKey || !cardKey) return;
-
-        const visits = readLS(visitKey);
-        const cards = readLS(cardKey);
-        const visitByBase = {};   // baseId -> 登城記録の城名
-        visits.forEach(function (d) {
-            const b = baseId(d.castleId);
-            if (b && !visitByBase[b]) visitByBase[b] = (d.castleName || "").trim();
-        });
-        const cardByBase = {};    // baseId -> [取得済みカード名]
-        cards.forEach(function (d) {
-            const b = baseId(d.castleId);
-            if (!b) return;
-            if (!cardByBase[b]) cardByBase[b] = [];
-            cardByBase[b].push((d.castleName || "").trim());
-        });
-
-        function draw(cardMaster) {
-            // cardMaster: baseId -> [その城のカード全種の名前]（CSVがある場合のみ）
-            const visitBases = Object.keys(visitByBase);
-            const noCard = [];      // 登城済み・カード未取得（カード発行城のみ）
-            const partial = [];     // 一部取得（複数種のうち一部だけ）
-            visitBases.forEach(function (b) {
-                if (cardMaster && !cardMaster[b]) return; // カード自体が発行されていない城は入れない
-                const got = cardByBase[b] || [];
-                if (!got.length) {
-                    noCard.push(visitByBase[b]);
-                } else if (cardMaster && got.length < cardMaster[b].length) {
-                    const missing = cardMaster[b].filter(function (n) { return got.indexOf(n) === -1; });
-                    partial.push(visitByBase[b] + "（未取得: " + missing.join("、") + "）");
-                }
-            });
-            const noVisit = Object.keys(cardByBase).filter(function (b) { return !visitByBase[b]; })
-                .map(function (b) { return cardByBase[b].join("、"); });
-
-            function listHtml(names) {
-                if (!names.length) return "<p class='cross-empty'>なし 🎉</p>";
-                return "<ul class='cross-list'>" + names.map(function (n) {
-                    return "<li>" + esc(n) + "</li>";
-                }).join("") + "</ul>";
-            }
-            let html =
-                "<div class='panel-header'><h3>🔎 登城とカードの突き合わせ</h3></div>" +
-                "<p class='cross-note'>対象はカードが発行されている城だけです（発行されていない城は一覧に入れていません）。</p>" +
-                "<div class='cross-grid'>" +
-                "<div><h4>登城済み・カード未取得（" + noCard.length + "）</h4>" + listHtml(noCard) + "</div>" +
-                "<div><h4>カード取得済み・未登城（" + noVisit.length + "）</h4>" + listHtml(noVisit) + "</div>" +
-                "</div>";
-            if (cardMaster && partial.length) {
-                html += "<div><h4>カードは一部取得・残りの種類あり（" + partial.length + "）</h4>" + listHtml(partial) + "</div>";
-            }
-            panel.innerHTML = html;
-        }
-
-        if (cardCsv && typeof fetch === "function") {
-            fetch(cardCsv).then(function (r) { return r.text(); }).then(function (text) {
-                const master = {};
-                text.split(/\r?\n/).slice(1).forEach(function (line) {
-                    if (!line.trim()) return;
-                    const cells = line.split(",");
-                    const b = baseId(cells[0]);
-                    const name = (cells[1] || "").trim();
-                    if (!b || !name) return;
-                    if (!master[b]) master[b] = [];
-                    master[b].push(name);
-                });
-                draw(master);
-            }).catch(function () { drawLoadError(); });
-        } else {
-            drawLoadError();
-        }
-
-        function drawLoadError() {
-            panel.innerHTML =
-                "<div class='panel-header'><h3>🔎 登城とカードの突き合わせ</h3></div>" +
-                "<p class='cross-note'>カードの発行情報を読み込めなかったため、突き合わせは表示していません。" +
-                "（発行の有無が分からない城を未取得に入れないためです）</p>";
-        }
     }
 
     /* ---------- ⑤ 未訪問を地域別に初期表示 ---------- */
@@ -834,7 +740,6 @@ initSidebarToggle();
 
     document.addEventListener("DOMContentLoaded", function () {
         renderPortalProgress();
-        renderCrossCheck();
         renderUnvisitedGrouped();
         initCastleSearch();
         registerSW();
@@ -843,8 +748,7 @@ initSidebarToggle();
     window.CastleShared = {
         refresh: function () {
             renderPortalProgress();
-            renderCrossCheck();
-            renderUnvisitedGrouped();
+                renderUnvisitedGrouped();
         }
     };
 })();

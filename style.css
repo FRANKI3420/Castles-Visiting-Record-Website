@@ -623,10 +623,14 @@ body {
 /* カード全体のコンテナ */
 #savedData {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    /* 横幅に合わせて自動調整 */
-    gap: 15px;
-    padding: 20px 0;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    /* 横幅に合わせて自動調整（スマホ2列・PC多列） */
+    gap: 8px;
+    padding: 12px 0;
+}
+#savedData > .stats-container,
+#savedData > .card-stats-wrapper {
+    grid-column: 1 / -1;
 }
 
 /* 各お城カードのデザイン */
@@ -636,7 +640,8 @@ body {
     border-left: 5px solid #4CAF50;
     /* 左側にアクセントカラー */
     border-radius: 6px;
-    padding: 12px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
     display: flex;
     align-items: center;
     box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
@@ -981,12 +986,6 @@ body {
     }
 }
 /* === CastleShared 追加分 === */
-.cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 640px) { .cross-grid { grid-template-columns: 1fr; } }
-.cross-list { margin: 6px 0; padding-left: 20px; }
-.cross-empty { color: #2ecc71; }
 .region-title { margin: 14px 0 6px; font-size: 0.95rem; }
 .search-box { width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 10px 0;
   border-radius: 8px; border: 1px solid #555; font-size: 1rem; }
-
-.cross-note { font-size: 0.85rem; color: #999; margin: 4px 0 10px; }
