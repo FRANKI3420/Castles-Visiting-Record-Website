@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本続100名城訪問記録サイト</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+    <!-- <div class="sidebar" id="sidebar">
+        <h2>メニュー</h2>
+        <ul>
+            <li><a href="index.html">100名城訪問記録</a></li>
+            <li><a href="castle-card-100.html">城カード取得記録(100名城)</a></li>
+            <li><a href="castle-card-zoku.html">城カード取得記録(続100名城)</a></li>
+            <li><a href="castle-medal.html">城メダル取得記録</a></li>
+            <li><a href="https://shirobito.jp/article/1843" target="_blank">続100名城公式サイト</a></li>
+            <li><a href="goshoin.html">御翔印取得記録</a></li>
+            <li><a href="gokain.html">御菓印取得記録</a></li>
+            <button class="toggle-button" id="toggleButton">＜</button>
+        </ul>
+    </div> -->
+
+    <h1>続100名城訪問記録</h1>
+    <div>
+        <div class="mapzone" id="mapzone">
+            <button onclick="setCurrentLocation()" style="font-size: 20px;">現在地へ</button>
+            <div id="map-container">
+                <!-- 地図を表示するためのコンテナ -->
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <header>
+                <!-- <a href="index.html">100名城の訪問記録サイトへ</a> -->
+                <!-- 
+                <div class="image-container">
+                    <div class="image-box">
+                        <img src="img/gujo.jpg" alt="郡上八幡城">
+                    </div> -->
+                <!-- <div class="image-box">
+                        <img src="img/ninn.jpg" alt="二条城">
+                    </div> -->
+                <!-- </div> -->
+
+                <div id="image-container" class="top-gallery">
+                    <img id="image1" src="img/gujo.jpg" alt="備中松山城">
+                    <img id="image1" src="img/tsunomre.jpg" alt="角牟礼城">
+                    <!-- <img id="image2" src="img/ueda.jpg" alt="上田城"> -->
+                </div>
+
+                <section class="calendar-panel">
+                    <div class="panel-header">
+                        <h3>📅 登城カレンダー</h3>
+                        <div class="calendar-controls">
+                            <button onclick="changeMonth(-1)">◀</button>
+                            <span id="calendarTitle"></span>
+                            <button onclick="changeMonth(1)">▶</button>
+                        </div>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </section>
+
+                <label for="region" style="font-size: 20px;">エリア選択:</label>
+                <select id="region" name="region" style="font-size: 20px;">
+                    <option value="未選択">未選択</option>
+                    <option value="北海道・東北地方">北海道・東北地方</option>
+                    <option value="関東・甲信越地方">関東・甲信越地方</option>
+                    <option value="北陸・東海地方">北陸・東海地方</option>
+                    <option value="近畿地方">近畿地方</option>
+                    <option value="中国・四国地方">中国・四国地方</option>
+                    <option value="九州・沖縄地方">九州・沖縄地方</option>
+                </select>
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+                <label for="catsle" style="font-size: 20px;">お城選択:</label>
+                <select id="catsle" name="catsle" style="font-size: 20px;">
+                </select>
+
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+                <label for="selectedDate" style="font-size: 20px;">訪れた日付の選択:</label>
+                <input type="date" id="selectedDate" name="selectedDate" style="font-size: 20px;">
+
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+                <button onclick="saveData()" style="font-size: 20px;">データを保存</button>
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+                <hr class="divider">
+
+                <div style="width: 100%; max-width: 500px; margin: 20px 0;">
+                    <canvas id="visitChart"></canvas>
+                </div>
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <br>
+
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+
+                <button onclick="displayStoredData()">保存データを表示(ID順)</button>
+                <button onclick="displayStoredData2()">保存データを表示(日付順)</button>
+                <div>
+                    <button onclick="kakusu2()">非表示</button>
+                </div>
+                <input type="text" id="castleSearch" class="search-box" placeholder="🔍 城名で検索（表示中のリストを絞り込み）">
+                <div id="savedData"></div>
+                <div style="margin: 30px 0;"></div> <!-- 縦の隙間 -->
+
+                <!--  
+                <div id="map-container">
+                    <div id="map"></div>
+                </div>
+                -->
+            <section class="unvisited-grouped-panel">
+                <div id="unvisitedGrouped" data-key="storedData2"></div>
+            </section>
+            <section class="unvisited-panel">
+                    <div class="panel-header">
+                        <h3>🚩 未訪問のお城</h3>
+                    </div>
+                    <button id="btn-toggle-unvisited" onclick="toggleUnvisitedList()" class="btn-outline full-width">
+                        未訪問のお城を表示
+                    </button>
+                    <div id="nameList"></div>
+                </section>
+
+                <section class="admin-panel">
+                    <div class="panel-header">
+                        <h3>⚙️ データ管理</h3>
+                    </div>
+
+                    <div class="admin-sub-section">
+                        <div class="button-row">
+                            <button id="btn-toggle-delete" onclick="toggleDeleteList()" class="btn-manage">
+                                削除リストを表示
+                            </button>
+                        </div>
+                        <div id="recordList" style="display: none;"></div>
+                    </div>
+                </section>
+
+
+                <br>
+
+
+
+                <button onclick="reset()">記録をリセットする</button>
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+                <!-- データをCSVで出力するボタン -->
+                <button onclick="outputCSV()">CSVで出力</button>
+
+                <br>
+                <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
+
+                <button onclick="document.getElementById('csvInput').click()">CSV読み込み</button>
+                <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="inputCSV()">
+                <pre id="output"></pre>
+                <button id="loadButton" style="display:none" onclick="addData()">読み込んだデータを追加する</button>
+
+                <!-- Leaflet JavaScriptファイルを読み込む -->
+
+            </header>
+        </div>
+        </header>
+
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+        <script src="common.js"></script>
+    <script src="castle-100-zoku.js"></script>
+        <a href="index.html" style="
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    width: 50px;
+                    height: 50px;
+                    background-color: #34495e;
+                    color: white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-decoration: none;
+                    font-size: 1.5rem;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                    z-index: 1000;
+                ">🏠</a>
+</body>
