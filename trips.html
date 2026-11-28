@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅サマリー（お城）</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#34495e">
+    <link rel="apple-touch-icon" href="img/siro.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .trip-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+        .trip-controls button { padding: 8px 14px; border-radius: 999px; border: 1px solid #888; background: #fff; cursor: pointer; }
+        .trip-controls button.active { background: #34495e; color: #fff; border-color: #34495e; }
+        .trip-controls select { padding: 8px; border-radius: 8px; font-size: 1rem; }
+        #tripSummary { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 18px; }
+        .trip-stat { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px 16px; text-align: center; }
+        .trip-stat strong { display: block; font-size: 1.4rem; }
+        .trip-stat span { font-size: 0.8rem; color: #666; }
+        .trip-note { color: #777; font-size: 0.9rem; width: 100%; }
+        .trip-card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+        .trip-card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+        .trip-day { margin-bottom: 8px; }
+        .trip-date { font-size: 0.85rem; color: #666; margin-bottom: 4px; }
+        .trip-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .trip-chip { background: #eef3f7; border: 1px solid #cfdde8; border-radius: 999px; padding: 4px 10px; font-size: 0.9rem; }
+        .trip-series { color: #34618c; font-size: 0.75rem; margin-right: 6px; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <div class="content" style="max-width: 900px; margin: 0 auto; padding: 16px;">
+        <header>
+            <h2>🧳 旅サマリー</h2>
+            <p style="color:#666; font-size:0.9rem;">登城日の間隔が2日以内なら同じ旅としてまとめています（100名城＋続100名城）。</p>
+
+            <div class="trip-controls">
+                <button data-min-count="3" class="active">3城以上</button>
+                <button data-min-count="2">2城以上</button>
+                <button data-min-count="1">すべて（1城〜）</button>
+                <select id="yearFilter">
+                    <option value="all">すべての年</option>
+                </select>
+            </div>
+
+            <div id="tripSummary"></div>
+            <div id="tripList"></div>
+        </header>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="trips.js"></script>
+    <a href="index.html" style="
+        position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
+        background-color: #34495e; color: white; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        text-decoration: none; font-size: 1.5rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000;">🏠</a>
+</body>
+
+</html>
