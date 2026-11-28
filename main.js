@@ -18,11 +18,11 @@ const castleRegionMap = {
     "53": "東海・近畿", "54": "東海・近畿", "55": "東海・近畿", "56": "東海・近畿", "57": "東海・近畿",
     "58": "東海・近畿", "59": "東海・近畿", "60": "東海・近畿", "61": "東海・近畿", "62": "東海・近畿",
     // 中国・四国 (63-84)
-    "63": "中国・四国", "64": "中国・四_国", "65": "中国・四国", "66": "中国・四国", "67": "中国・四国",
+    "63": "中国・四国", "64": "中国・四国", "65": "中国・四国", "66": "中国・四国", "67": "中国・四国",
     "68": "中国・四国", "69": "中国・四国", "70": "中国・四国", "71": "中国・四国", "72": "中国・四国",
     "73": "中国・四国", "74": "中国・四国", "75": "中国・四国", "76": "中国・四国", "77": "中国・四国",
     "78": "中国・四国", "79": "中国・四国", "80": "中国・四国", "81": "中国・四国", "82": "中国・四国",
-    "83": "中国・四_国", "84": "中国・四国",
+    "83": "中国・四国", "84": "中国・四国",
     // 九州・沖縄 (85-100)
     "85": "九州・沖縄", "86": "九州・沖縄", "87": "九州・沖縄", "88": "九州・沖縄", "89": "九州・沖縄",
     "90": "九州・沖縄", "91": "九州・沖縄", "92": "九州・沖縄", "93": "九州・沖縄", "94": "九州・沖縄",
@@ -906,6 +906,7 @@ let currentViewDate = new Date(); // 現在表示している月
 function renderCalendar() {
     const grid = document.getElementById("calendarGrid");
     const title = document.getElementById("calendarTitle");
+    if (!grid || !title) return;
     grid.innerHTML = "";
 
     const year = currentViewDate.getFullYear();
@@ -935,7 +936,7 @@ function renderCalendar() {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
 
         // その日に行ったお城を探す
-        const events = storedData.filter(item => item.visitDate === dateStr);
+        const events = storedData.filter(item => (item.date || item.visitDate) === dateStr);
         let eventHtml = "";
         events.forEach(e => {
             eventHtml += `<div class="calendar-event" title="${e.castleName}">${e.castleName}</div>`;

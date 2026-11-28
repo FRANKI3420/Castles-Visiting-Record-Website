@@ -8,7 +8,7 @@
 
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#34495e">
-    <link rel="apple-touch-icon" href="numazu.png">
+    <link rel="apple-touch-icon" href="img/siro.png">
 
     <style>
         :root {
@@ -71,6 +71,7 @@
             margin-bottom: 10px;
         }
 
+        .menu-progress { display:block; margin-top:6px; font-size:0.8rem; color: var(--sub-text); }
         .menu-title {
             font-weight: bold;
             font-size: 0.85rem;
@@ -160,22 +161,27 @@
         <a href="100catsle.html" class="menu-card">
             <span class="icon">🏯</span>
             <span class="menu-title">日本100名城</span>
+            <span class="menu-progress" data-progress-key="storedData1" data-total="100" data-unit="城"></span>
         </a>
         <a href="index2.html" class="menu-card">
             <span class="icon">⚔️</span>
             <span class="menu-title">続100名城</span>
+            <span class="menu-progress" data-progress-key="storedData2" data-total="100" data-unit="城"></span>
         </a>
         <a href="catsle_card.html" class="menu-card">
             <span class="icon">🎴</span>
             <span class="menu-title">100名城カード</span>
+            <span class="menu-progress" data-progress-key="storedData3" data-csv="data/catsle_card.csv" data-unit="枚"></span>
         </a>
         <a href="catsle_card_zoku.html" class="menu-card">
             <span class="icon">🎴</span>
             <span class="menu-title">続100名城カード</span>
+            <span class="menu-progress" data-progress-key="storedData4" data-csv="data/catsle_card_zoku.csv" data-unit="枚"></span>
         </a>
         <a href="catsle_medal.html" class="menu-card">
             <span class="icon">🏅</span>
             <span class="menu-title">城メダル</span>
+            <span class="menu-progress" data-progress-key="storedData6" data-csv="data/medaru.csv" data-unit="個"></span>
         </a>
     </div>
 
@@ -184,13 +190,14 @@
         <a href="tower.html" class="menu-card">
             <span class="icon">🗼</span>
             <span class="menu-title">タワーメダル</span>
+            <span class="menu-progress" data-progress-key="storedData8" data-csv="data/tower.csv" data-unit="個"></span>
         </a>
     </div>
 
     <div class="section-title">御朱印関連</div>
     <ul class="record-list">
-        <li><a href="goshoin.html"><span>✈️ 御翔印 (JAL)</span> <span class="arrow">▶</span></a></li>
-        <li><a href="gokain.html"><span>🍡 御菓印 (和菓子)</span> <span class="arrow">▶</span></a></li>
+        <li><a href="goshoin.html"><span>✈️ 御翔印 (JAL)</span> <span class="menu-progress" data-progress-key="storedData5" data-csv="data/goshoin.csv" data-unit="枚"></span> <span class="arrow">▶</span></a></li>
+        <li><a href="gokain.html"><span>🍡 御菓印 (和菓子)</span> <span class="menu-progress" data-progress-key="storedData7" data-csv="data/gokain.csv" data-unit="枚"></span> <span class="arrow">▶</span></a></li>
     </ul>
 
     <div class="auth-section">
@@ -198,6 +205,7 @@
         <div id="backupStatus">最終同期: 未実施</div>
     </div>
 
+    <script src="common.js"></script>
     <script src="googleAuth.js"></script>
 
 </body>

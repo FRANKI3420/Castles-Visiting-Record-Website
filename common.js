@@ -621,3 +621,163 @@ function initSidebarToggle() {
 
 // サイドバートグルを初期化
 initSidebarToggle();
+
+/* ============================================================
+   CastleShared: 共通機能（全ページ共通で読み込む）
+   ①ポータル進捗表示 ③登城×カード突き合わせ ⑤未訪問の地域別表示
+   ⑥城名検索 ⑦Service Worker登録 をここに一本化する
+   ============================================================ */
+(function () {
+    "use strict";
+
+    function readLS(key) {
+        try {
+            const v = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(v) ? v : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function esc(s) {
+        return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /* ---------- ① ポータル進捗 ---------- */
+    function renderPortalProgress() {
+        document.querySelectorAll("[data-progress-key]").forEach(function (el) {
+            const count = readLS(el.getAttribute("data-progress-key")).length;
+            const unit = el.getAttribute("data-unit") || "";
+            const totalAttr = el.getAttribute("data-total");
+            const csv = el.getAttribute("data-csv");
+            function show(total) {
+                if (total) {
+                    const rest = Math.max(total - count, 0);
+                    el.textContent = count + " / " + total + unit +
+                        (rest > 0 ? "（残り" + rest + "）" : " 🎉全制覇");
+                } else {
+                    el.textContent = count + unit + " 記録済み";
+                }
+            }
+            if (totalAttr) {
+                show(parseInt(totalAttr, 10));
+            } else if (csv && typeof fetch === "function") {
+                fetch(csv).then(function (r) { return r.text(); }).then(function (text) {
+                    const rows = text.split(/\r?\n/).slice(1).filter(function (l) { return l.trim() !== ""; });
+                    show(rows.length);
+                }).catch(function () { show(null); });
+            } else {
+                show(null);
+            }
+        });
+    }
+
+    /* ---------- ③ 登城記録 × 城カード 突き合わせ ---------- */
+    function renderCrossCheck() {
+        const panel = document.getElementById("crossCheckPanel");
+        if (!panel) return;
+        const visitKey = panel.getAttribute("data-visit-key");
+        const cardKey = panel.getAttribute("data-card-key");
+        if (!visitKey || !cardKey) return;
+        const visitNames = readLS(visitKey).map(function (d) { return (d.castleName || "").trim(); }).filter(Boolean);
+        const cardNames = readLS(cardKey).map(function (d) { return (d.castleName || "").trim(); }).filter(Boolean);
+        const cardSet = new Set(cardNames);
+        const visitSet = new Set(visitNames);
+        const noCard = visitNames.filter(function (n) { return !cardSet.has(n); });
+        const noVisit = cardNames.filter(function (n) { return !visitSet.has(n); });
+        function listHtml(names) {
+            if (!names.length) return "<p class='cross-empty'>なし 🎉</p>";
+            return "<ul class='cross-list'>" + names.map(function (n) {
+                return "<li>" + esc(n) + "</li>";
+            }).join("") + "</ul>";
+        }
+        panel.innerHTML =
+            "<div class='panel-header'><h3>🔎 登城とカードの突き合わせ</h3></div>" +
+            "<div class='cross-grid'>" +
+            "<div><h4>登城済み・カード未取得（" + noCard.length + "）</h4>" + listHtml(noCard) + "</div>" +
+            "<div><h4>カード取得済み・未登城（" + noVisit.length + "）</h4>" + listHtml(noVisit) + "</div>" +
+            "</div>";
+    }
+
+    /* ---------- ⑤ 未訪問を地域別に初期表示 ---------- */
+    function renderUnvisitedGrouped() {
+        const box = document.getElementById("unvisitedGrouped");
+        if (!box) return;
+        let master = null, regionMap = null;
+        try { master = (typeof castleMasterList !== "undefined") ? castleMasterList : null; } catch (e) { }
+        try { regionMap = (typeof castleRegionMap !== "undefined") ? castleRegionMap : null; } catch (e) { }
+        if (!master) return; // マスタがないページでは何もしない
+        const key = box.getAttribute("data-key");
+        const visitedIds = new Set(readLS(key).map(function (d) { return String(d.castleId); }));
+        const groups = {};
+        const order = [];
+        Object.keys(master).forEach(function (id) {
+            if (visitedIds.has(String(id))) return;
+            const region = (regionMap && regionMap[id]) || "その他";
+            if (!groups[region]) { groups[region] = []; order.push(region); }
+            groups[region].push({ id: id, name: master[id] });
+        });
+        const total = order.reduce(function (sum, r) { return sum + groups[r].length; }, 0);
+        let html = "<div class='panel-header'><h3>🚩 未訪問のお城（地域別）</h3></div>" +
+            "<p class='remaining-count'>残り <span>" + total + "</span> 城</p>";
+        order.forEach(function (region) {
+            html += "<h4 class='region-title'>" + esc(region) + "（" + groups[region].length + "）</h4><div class='castle-grid'>";
+            groups[region].forEach(function (c) {
+                html += "<div class='castle-item unvisited'><span class='id-badge'>" + esc(c.id) +
+                    "</span><a href='#' class='castle-link2'>" + esc(c.name) + "</a></div>";
+            });
+            html += "</div>";
+        });
+        box.innerHTML = html;
+        // 城名クリックで地図へ（既存ページの moveToCastleLocation があれば使う）
+        box.querySelectorAll(".castle-link2").forEach(function (link) {
+            link.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                if (typeof moveToCastleLocation === "function") {
+                    try { moveToCastleLocation(link.textContent); } catch (e) { }
+                }
+                const mapEl = document.getElementById("map");
+                if (mapEl) mapEl.scrollIntoView({ behavior: "smooth" });
+            });
+        });
+    }
+
+    /* ---------- ⑥ 城名検索（表示済みリストを絞り込み） ---------- */
+    function initCastleSearch() {
+        const input = document.getElementById("castleSearch");
+        const target = document.getElementById("savedData");
+        if (!input || !target) return;
+        function apply() {
+            const q = input.value.trim();
+            target.querySelectorAll(".castle-item").forEach(function (item) {
+                item.style.display = (!q || item.textContent.indexOf(q) !== -1) ? "" : "none";
+            });
+        }
+        input.addEventListener("input", apply);
+        new MutationObserver(apply).observe(target, { childList: true });
+    }
+
+    /* ---------- ⑦ Service Worker ---------- */
+    function registerSW() {
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js").catch(function () { });
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        renderPortalProgress();
+        renderCrossCheck();
+        renderUnvisitedGrouped();
+        initCastleSearch();
+        registerSW();
+    });
+
+    window.CastleShared = {
+        refresh: function () {
+            renderPortalProgress();
+            renderCrossCheck();
+            renderUnvisitedGrouped();
+        }
+    };
+})();

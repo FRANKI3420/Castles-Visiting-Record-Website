@@ -54,17 +54,17 @@
                     <!-- <img id="image2" src="img/ueda.jpg" alt="上田城"> -->
                 </div>
 
-                <!-- <section class="calendar-panel">
+                <section class="calendar-panel">
                     <div class="panel-header">
                         <h3>📅 登城カレンダー</h3>
                         <div class="calendar-controls">
                             <button onclick="changeMonth(-1)">◀</button>
-                            <span id="calendarTitle">2023年 10月</span>
+                            <span id="calendarTitle"></span>
                             <button onclick="changeMonth(1)">▶</button>
                         </div>
                     </div>
                     <div id="calendarGrid" class="calendar-grid"></div>
-                </section> -->
+                </section>
 
                 <label for="region" style="font-size: 20px;">エリア選択:</label>
                 <select id="region" name="region" style="font-size: 20px;">
@@ -110,6 +110,7 @@
                 <div>
                     <button onclick="kakusu2()">非表示</button>
                 </div>
+                <input type="text" id="castleSearch" class="search-box" placeholder="🔍 城名で検索（表示中のリストを絞り込み）">
                 <div id="savedData"></div>
                 <div style="margin: 30px 0;"></div> <!-- 縦の隙間 -->
 
@@ -118,7 +119,13 @@
                     <div id="map"></div>
                 </div>
                 -->
-                <section class="unvisited-panel">
+                            <section class="cross-panel">
+                <div id="crossCheckPanel" data-visit-key="storedData2" data-card-key="storedData4"></div>
+            </section>
+            <section class="unvisited-grouped-panel">
+                <div id="unvisitedGrouped" data-key="storedData2"></div>
+            </section>
+            <section class="unvisited-panel">
                     <div class="panel-header">
                         <h3>🚩 未訪問のお城</h3>
                     </div>
@@ -171,7 +178,8 @@
 
         <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-        <script src="main2.js"></script>
+        <script src="common.js"></script>
+    <script src="main2.js"></script>
         <a href="index.html" style="
                     position: fixed;
                     bottom: 20px;

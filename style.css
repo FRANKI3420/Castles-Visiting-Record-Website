@@ -980,3 +980,11 @@ body {
         /* iPhoneでズームされないための最小サイズ */
     }
 }
+/* === CastleShared 追加分 === */
+.cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .cross-grid { grid-template-columns: 1fr; } }
+.cross-list { margin: 6px 0; padding-left: 20px; }
+.cross-empty { color: #2ecc71; }
+.region-title { margin: 14px 0 6px; font-size: 0.95rem; }
+.search-box { width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 10px 0;
+  border-radius: 8px; border: 1px solid #555; font-size: 1rem; }

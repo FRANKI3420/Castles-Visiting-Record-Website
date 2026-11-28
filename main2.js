@@ -927,6 +927,7 @@ let currentViewDate = new Date(); // 現在表示している月
 function renderCalendar() {
     const grid = document.getElementById("calendarGrid");
     const title = document.getElementById("calendarTitle");
+    if (!grid || !title) return;
     grid.innerHTML = "";
 
     const year = currentViewDate.getFullYear();
@@ -956,7 +957,7 @@ function renderCalendar() {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
 
         // その日に行ったお城を探す
-        const events = storedData.filter(item => item.visitDate === dateStr);
+        const events = storedData.filter(item => (item.date || item.visitDate) === dateStr);
         let eventHtml = "";
         events.forEach(e => {
             eventHtml += `<div class="calendar-event" title="${e.castleName}">${e.castleName}</div>`;
