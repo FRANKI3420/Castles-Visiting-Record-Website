@@ -709,9 +709,8 @@ initSidebarToggle();
             const visitBases = Object.keys(visitByBase);
             const noCard = [];      // 登城済み・カード未取得（カード発行城のみ）
             const partial = [];     // 一部取得（複数種のうち一部だけ）
-            let noCardIssued = 0;   // 登城済みだがカード自体が発行されていない城
             visitBases.forEach(function (b) {
-                if (cardMaster && !cardMaster[b]) { noCardIssued++; return; }
+                if (cardMaster && !cardMaster[b]) return; // カード自体が発行されていない城は入れない
                 const got = cardByBase[b] || [];
                 if (!got.length) {
                     noCard.push(visitByBase[b]);
@@ -731,9 +730,7 @@ initSidebarToggle();
             }
             let html =
                 "<div class='panel-header'><h3>🔎 登城とカードの突き合わせ</h3></div>" +
-                "<p class='cross-note'>対象はカードが発行されている城だけです。" +
-                (cardMaster ? "登城済みでカード自体がない城は " + noCardIssued + " 城あり、対象外にしています。" : "") +
-                "</p>" +
+                "<p class='cross-note'>対象はカードが発行されている城だけです（発行されていない城は一覧に入れていません）。</p>" +
                 "<div class='cross-grid'>" +
                 "<div><h4>登城済み・カード未取得（" + noCard.length + "）</h4>" + listHtml(noCard) + "</div>" +
                 "<div><h4>カード取得済み・未登城（" + noVisit.length + "）</h4>" + listHtml(noVisit) + "</div>" +
@@ -757,9 +754,16 @@ initSidebarToggle();
                     master[b].push(name);
                 });
                 draw(master);
-            }).catch(function () { draw(null); });
+            }).catch(function () { drawLoadError(); });
         } else {
-            draw(null);
+            drawLoadError();
+        }
+
+        function drawLoadError() {
+            panel.innerHTML =
+                "<div class='panel-header'><h3>🔎 登城とカードの突き合わせ</h3></div>" +
+                "<p class='cross-note'>カードの発行情報を読み込めなかったため、突き合わせは表示していません。" +
+                "（発行の有無が分からない城を未取得に入れないためです）</p>";
         }
     }
 
