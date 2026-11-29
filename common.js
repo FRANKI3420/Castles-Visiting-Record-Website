@@ -87,7 +87,7 @@ initSidebarToggle();
 
     /* ---------- ポータル上部の旅サマリー細帯 ---------- */
     function renderTripStrip() {
-        const el = document.getElementById("tripStrip");
+        const el = document.getElementById("tripWideText");
         if (!el) return;
         const records = [];
         ["storedData1", "storedData2"].forEach(function (key) {
@@ -117,7 +117,7 @@ initSidebarToggle();
         const lastText = last.start === last.end
             ? fmt(last.start) + "（" + last.count + "城）"
             : fmt(last.start) + "〜" + fmt(last.end) + "（" + last.count + "城）";
-        el.textContent = "🧳 旅 " + trips.length + "回 ・ 登城 " + records.length + "城 ・ 直近: " + lastText + " ›";
+        el.textContent = "旅 " + trips.length + "回 ・ 登城 " + records.length + "城 ・ 直近: " + lastText + " ›";
     }
 
     /* ---------- ⑤ 未訪問を地域別に初期表示 ---------- */

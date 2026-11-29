@@ -66,15 +66,25 @@
             background: #252525;
         }
 
+        .menu-card.wide {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .menu-card.wide .icon { font-size: 1.3rem; margin-bottom: 0; }
+        .menu-card.wide .menu-title { text-align: left; white-space: nowrap; }
+        .menu-card.wide .wide-summary { margin-left: auto; font-size: 0.75rem; color: var(--sub-text); text-align: right; }
+
         .icon {
             font-size: 1.8rem;
             margin-bottom: 10px;
         }
 
         .menu-progress { display:block; margin-top:6px; font-size:0.8rem; color: var(--sub-text); }
-        .trip-strip { display:block; margin:10px 0 4px; padding:8px 12px; background: rgba(255,255,255,0.06); border:1px solid #333; border-radius:8px; color: var(--sub-text); font-size:0.8rem; text-decoration:none; text-align:center; }
-        .trip-strip:empty { display:none; }
-        .progress-track { display:block; height:6px; margin-top:5px; background: rgba(255,255,255,0.15); border-radius:999px; overflow:hidden; }
+                .progress-track { display:block; height:6px; margin-top:5px; background: rgba(255,255,255,0.15); border-radius:999px; overflow:hidden; }
         .progress-fill { display:block; height:100%; background: linear-gradient(90deg, #4caf50, #8bc34a); border-radius:999px; }
         .progress-fill.complete { background: linear-gradient(90deg, #ffb300, #ffca28); }
         .menu-title {
@@ -160,7 +170,6 @@
 <body>
 
     <h1>🏰 コレクション記録ポータル</h1>
-    <a id="tripStrip" class="trip-strip" href="trips.html"></a>
 
     <div class="section-title">お城</div>
     <div class="menu-grid">
@@ -183,6 +192,11 @@
             <span class="icon">🎴</span>
             <span class="menu-title">続100名城カード</span>
             <span class="menu-progress" data-progress-key="storedData4" data-csv="data/catsle_card_zoku.csv" data-unit="枚"></span>
+        </a>
+        <a href="trips.html" class="menu-card wide">
+            <span class="icon">🧳</span>
+            <span class="menu-title">旅サマリー</span>
+            <span class="wide-summary" id="tripWideText"></span>
         </a>
     </div>
 
