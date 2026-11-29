@@ -85,6 +85,41 @@ initSidebarToggle();
         });
     }
 
+    /* ---------- ポータル上部の旅サマリー細帯 ---------- */
+    function renderTripStrip() {
+        const el = document.getElementById("tripStrip");
+        if (!el) return;
+        const records = [];
+        ["storedData1", "storedData2"].forEach(function (key) {
+            readLS(key).forEach(function (d) {
+                if (d && d.date) records.push(d);
+            });
+        });
+        if (!records.length) { el.textContent = ""; return; }
+        records.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        const trips = [];
+        let cur = null, prev = null;
+        records.forEach(function (d) {
+            const t = new Date(d.date + "T00:00:00").getTime();
+            if (!cur || (t - prev) / 86400000 > 2) {
+                cur = { start: d.date, end: d.date, count: 0 };
+                trips.push(cur);
+            }
+            cur.end = d.date;
+            cur.count++;
+            prev = t;
+        });
+        function fmt(iso) {
+            const p = iso.split("-");
+            return p[0] + "/" + Number(p[1]) + "/" + Number(p[2]);
+        }
+        const last = trips[trips.length - 1];
+        const lastText = last.start === last.end
+            ? fmt(last.start) + "（" + last.count + "城）"
+            : fmt(last.start) + "〜" + fmt(last.end) + "（" + last.count + "城）";
+        el.textContent = "🧳 旅 " + trips.length + "回 ・ 登城 " + records.length + "城 ・ 直近: " + lastText + " ›";
+    }
+
     /* ---------- ⑤ 未訪問を地域別に初期表示 ---------- */
     function renderUnvisitedGrouped() {
         const box = document.getElementById("unvisitedGrouped");
@@ -152,6 +187,7 @@ initSidebarToggle();
 
     document.addEventListener("DOMContentLoaded", function () {
         renderPortalProgress();
+        renderTripStrip();
         renderUnvisitedGrouped();
         initCastleSearch();
         registerSW();
@@ -160,6 +196,7 @@ initSidebarToggle();
     window.CastleShared = {
         refresh: function () {
             renderPortalProgress();
+        renderTripStrip();
                 renderUnvisitedGrouped();
         }
     };
