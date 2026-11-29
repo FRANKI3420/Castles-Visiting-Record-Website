@@ -62,8 +62,12 @@ initSidebarToggle();
             function show(total) {
                 if (total) {
                     const rest = Math.max(total - count, 0);
-                    el.textContent = count + " / " + total + unit +
-                        (rest > 0 ? "（残り" + rest + "）" : " 🎉全制覇");
+                    const pct = Math.min(100, Math.round(count / total * 100));
+                    const text = count + " / " + total + unit + "（" + pct + "%" +
+                        (rest > 0 ? "・残り" + rest : "") + (rest === 0 ? " 🎉全制覇" : "") + "）";
+                    el.innerHTML = text +
+                        '<span class="progress-track"><span class="progress-fill' +
+                        (rest === 0 ? " complete" : "") + '" style="width:' + pct + '%"></span></span>';
                 } else {
                     el.textContent = count + unit + " 記録済み";
                 }
