@@ -11,18 +11,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const mapzone = document.getElementById("mapzone");
     const content = document.getElementById("content");
 
-    toggleButton.addEventListener("click", function () {
-        sidebar.classList.toggle("hidden");
-        mapzone.classList.toggle("active");
-        content.classList.toggle("expanded");
+    if (toggleButton && sidebar) {
+        toggleButton.addEventListener("click", function () {
+            sidebar.classList.toggle("hidden");
+            if (mapzone) mapzone.classList.toggle("active");
+            if (content) content.classList.toggle("expanded");
 
-        // ボタンのテキストを切り替え
-        if (sidebar.classList.contains("hidden")) {
-            toggleButton.textContent = "＞";  // メニューが隠れているときは右向きの矢印
-        } else {
-            toggleButton.textContent = "＜";  // メニューが表示されているときは左向きの矢印
-        }
-    });
+            // ボタンのテキストを切り替え
+            if (sidebar.classList.contains("hidden")) {
+                toggleButton.textContent = "＞";  // メニューが隠れているときは右向きの矢印
+            } else {
+                toggleButton.textContent = "＜";  // メニューが表示されているときは左向きの矢印
+            }
+        });
+    }
 
     displayStoredData();
 
@@ -38,7 +40,9 @@ document.addEventListener("DOMContentLoaded", function () {
 function updateCastlePicker() {
     const regionSelect = document.getElementById("region");
     const citySelect = document.getElementById("catsle");
-    const selectedcsv = "data/" + regionSelect.value;
+    if (!citySelect) return;
+    // 城メダルのように region セレクトがないページでは、ページのCSVをそのまま使う
+    const selectedcsv = regionSelect ? "data/" + regionSelect.value : csvFileName;
 
     // console.log("--- デバッグ開始 ---");
     // console.log("選択されたCSV:", selectedcsv);
@@ -86,8 +90,10 @@ function updateCastlePicker() {
 document.addEventListener("DOMContentLoaded", function () {
     const regionSelect = document.getElementById("region");
 
-    // 💡 変更イベントに紐付け
-    regionSelect.addEventListener("change", updateCastlePicker);
+    // 💡 変更イベントに紐付け（region があるページだけ）
+    if (regionSelect) {
+        regionSelect.addEventListener("change", updateCastlePicker);
+    }
 
     // 💡 初期表示時にも実行（これで最初から除外される）
     updateCastlePicker();
