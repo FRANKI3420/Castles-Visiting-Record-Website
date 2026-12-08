@@ -215,10 +215,18 @@
     </div>
 
     <div class="section-title">御朱印関連</div>
-    <ul class="record-list">
-        <li><a href="goshoin.html"><span>✈️ 御翔印 (JAL)</span> <span class="menu-progress" data-progress-key="storedData5" data-csv="data/goshoin.csv" data-unit="枚"></span> <span class="arrow">▶</span></a></li>
-        <li><a href="gokain.html"><span>🍡 御菓印 (和菓子)</span> <span class="menu-progress" data-progress-key="storedData7" data-csv="data/gokain.csv" data-unit="枚"></span> <span class="arrow">▶</span></a></li>
-    </ul>
+    <div class="menu-grid">
+        <a href="goshoin.html" class="menu-card">
+            <span class="icon">✈️</span>
+            <span class="menu-title">御翔印 (JAL)</span>
+            <span class="menu-progress" data-progress-key="storedData5" data-csv="data/goshoin.csv" data-unit="枚"></span>
+        </a>
+        <a href="gokain.html" class="menu-card">
+            <span class="icon">🍡</span>
+            <span class="menu-title">御菓印 (和菓子)</span>
+            <span class="menu-progress" data-progress-key="storedData7" data-csv="data/gokain.csv" data-unit="枚"></span>
+        </a>
+    </div>
 
     <div class="auth-section">
         <button id="authBtn" onclick="handleAuthClick()">Google Cloud 同期</button>
