@@ -989,3 +989,123 @@ body {
 .region-title { margin: 14px 0 6px; font-size: 0.95rem; }
 .search-box { width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 10px 0;
   border-radius: 8px; border: 1px solid #555; font-size: 1rem; }
+
+/* ============================================================
+   Design System (2026-11-29): ポータルと統一したダークテーマ
+   ============================================================ */
+:root {
+    --ds-bg: #121212;
+    --ds-surface: #1e1e1e;
+    --ds-surface-2: #252525;
+    --ds-border: #333333;
+    --ds-text: #f0f0f0;
+    --ds-sub: #9e9e9e;
+    --ds-accent: #4caf50;
+    --ds-accent-2: #8bc34a;
+    --ds-primary: #34495e;
+    --ds-gold: #ffb300;
+    --ds-radius: 12px;
+}
+
+html, body {
+    background: var(--ds-bg) !important;
+    color: var(--ds-text);
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+}
+
+h1, header h1 {
+    color: var(--ds-text);
+    letter-spacing: 0.02em;
+}
+
+/* パネル類 */
+.unvisited-panel, .admin-panel, .stats-container, .input-group {
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    color: var(--ds-text);
+}
+.panel-header h3 { color: var(--ds-text); }
+
+/* ボタン */
+button {
+    background: var(--ds-surface-2);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+button:hover { background: #2e2e2e; }
+button:active { transform: scale(0.98); }
+.btn-save {
+    background: var(--ds-primary);
+    border-color: var(--ds-primary);
+    box-shadow: none;
+    letter-spacing: 0.03em;
+}
+.btn-save:hover { background: #3d566e; }
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--ds-border);
+    color: var(--ds-text);
+}
+
+/* 入力 */
+select, input[type="date"], input[type="text"], input[type="file"] {
+    background-color: var(--ds-surface) !important;
+    color: var(--ds-text) !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px;
+    color-scheme: dark;
+}
+select:hover, input[type="date"]:hover { background-color: var(--ds-surface-2) !important; }
+select:focus, input[type="date"]:focus {
+    background-color: var(--ds-surface) !important;
+    border-color: var(--ds-accent) !important;
+    outline: none;
+}
+.field label { color: var(--ds-sub); }
+
+/* 記録カード */
+.castle-item {
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: 10px;
+    color: var(--ds-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.castle-item:hover { background: var(--ds-surface-2); }
+.castle-item.unvisited { background: var(--ds-surface); }
+.castle-item a { color: var(--ds-text); }
+
+/* カレンダー */
+.calendar-day-head { background-color: var(--ds-surface-2); color: var(--ds-sub); }
+.calendar-day { background-color: var(--ds-surface); border-color: var(--ds-border); color: var(--ds-text); }
+.calendar-day.today { background-color: #263238; }
+.calendar-event { background-color: var(--ds-accent); }
+.calendar-controls { color: var(--ds-text); }
+
+/* 進捗バー（ポータルと同色） */
+.progress-bar-bg { background-color: rgba(255, 255, 255, 0.15); }
+.progress-bar-fill { background: linear-gradient(90deg, var(--ds-accent), var(--ds-accent-2)); }
+.stats-label, .stats-footer, .card-status-msg { color: var(--ds-sub); }
+.stats-count, .stats-count strong { color: var(--ds-text); }
+
+/* サイドバー */
+.sidebar { background-color: #1a1a1a; }
+.sidebar h2 { color: var(--ds-text); }
+.sidebar ul li a { color: var(--ds-text); }
+.sidebar ul li a:hover { background-color: var(--ds-surface-2); }
+.toggle-button { background: var(--ds-primary); color: #fff; }
+
+/* 地図まわり */
+#map-container { border: 1px solid var(--ds-border); border-radius: var(--ds-radius); overflow: hidden; }
+
+/* その他 */
+a { color: #81c784; }
+.region-title { color: var(--ds-text); }

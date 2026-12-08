@@ -85,6 +85,13 @@ initSidebarToggle();
         });
     }
 
+    if (typeof window !== "undefined" && window.Chart && window.Chart.defaults) {
+        window.Chart.defaults.color = "#9e9e9e";
+        if (window.Chart.defaults.scale && window.Chart.defaults.scale.grid) {
+            window.Chart.defaults.scale.grid.color = "rgba(255,255,255,0.08)";
+        }
+    }
+
     /* ---------- ポータル上部の旅サマリー細帯 ---------- */
     function renderTripStrip() {
         const el = document.getElementById("tripWideText");
