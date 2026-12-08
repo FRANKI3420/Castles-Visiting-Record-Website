@@ -246,13 +246,16 @@ function displayStoredData() {
 
     createVisitChart(storedData);
     // displayStoredData と displayStoredData2 両方のループ内を修正
+    const stampSet = getStampSet();
     storedData.forEach(function (data) {
+        const stamped = stampSet.has(String(data.castleId));
         savedDataDiv.innerHTML += `
     <div class="castle-item">
         <span class="id-badge">${data.castleId}</span>
         <div class="castle-info">
             <a href="#" class="castle-link2">${data.castleName}</a>
             <span class="visit-date">${data.date}</span>
+            <button class="stamp-btn ${stamped ? "on" : ""}" onclick="toggleStamp('${data.castleId}')">${stamped ? "🟠 押印済" : "⚪ 未押印"}</button>
         </div>
     </div>`;
     });
@@ -260,6 +263,7 @@ function displayStoredData() {
     // 💡 重要：HTMLを書き換えた直後に、イベントリスナーを再設定する必要があります
     rebindCastleLinks();
     getAllCastleIds();
+    renderStampSummary();
 }
 
 
@@ -300,13 +304,16 @@ function displayStoredData2() {
 
 
     // displayStoredData と displayStoredData2 両方のループ内を修正
+    const stampSet = getStampSet();
     storedData.forEach(function (data) {
+        const stamped = stampSet.has(String(data.castleId));
         savedDataDiv.innerHTML += `
     <div class="castle-item">
         <span class="id-badge">${data.castleId}</span>
         <div class="castle-info">
             <a href="#" class="castle-link2">${data.castleName}</a>
             <span class="visit-date">${data.date}</span>
+            <button class="stamp-btn ${stamped ? "on" : ""}" onclick="toggleStamp('${data.castleId}')">${stamped ? "🟠 押印済" : "⚪ 未押印"}</button>
         </div>
     </div>`;
     });
@@ -314,6 +321,7 @@ function displayStoredData2() {
     // 💡 重要：HTMLを書き換えた直後に、イベントリスナーを再設定する必要があります
     rebindCastleLinks();
     getAllCastleIds();
+    renderStampSummary();
 }
 
 
@@ -885,4 +893,36 @@ function getCatsleName(castleID) {
 
 function getCatsleID(selectedCastleValue) {
     return Object.keys(castleMasterList).find(key => castleMasterList[key] === selectedCastleValue);
+}
+/* ---------- スタンプ押印の記録（登城とは別管理） ---------- */
+function getStampKey() { return STORAGE_KEY + "_stamp"; }
+function getStamps() {
+    try { return JSON.parse(localStorage.getItem(getStampKey())) || []; } catch (e) { return []; }
+}
+function getStampSet() { return new Set(getStamps().map(function (s) { return String(s.castleId); })); }
+function toggleStamp(castleId) {
+    let stamps = getStamps();
+    const id = String(castleId);
+    if (stamps.some(function (s) { return String(s.castleId) === id; })) {
+        stamps = stamps.filter(function (s) { return String(s.castleId) !== id; });
+    } else {
+        const now = new Date();
+        const p = function (n) { return String(n).padStart(2, "0"); };
+        stamps.push({ castleId: id, date: now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate()) });
+    }
+    localStorage.setItem(getStampKey(), JSON.stringify(stamps));
+    displayStoredData();
+}
+function renderStampSummary() {
+    const div = document.getElementById("savedData");
+    if (!div) return;
+    let el = document.getElementById("stampSummary");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "stampSummary";
+        el.style.gridColumn = "1 / -1";
+        div.prepend(el);
+    }
+    const n = getStamps().length;
+    el.innerHTML = "🟠 スタンプ押印: <strong>" + n + "</strong> / 100（" + n + "%）";
 }

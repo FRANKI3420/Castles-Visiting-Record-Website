@@ -92,6 +92,18 @@ initSidebarToggle();
         }
     }
 
+    /* ---------- 全ページ共通ヘッダー（ポータルへの戻る導線） ---------- */
+    function injectAppHeader() {
+        if (document.querySelector(".app-header")) return;
+        const path = location.pathname;
+        if (path.endsWith("index.html") || path.endsWith("/")) return; // ポータル自身には付けない
+        const h = document.createElement("div");
+        h.className = "app-header";
+        h.innerHTML = '<a class="app-back" href="index.html">‹ ポータル</a><span class="app-title">🏰 コレクション記録</span>';
+        const content = document.querySelector(".content") || document.body;
+        content.prepend(h);
+    }
+
     /* ---------- ポータル上部の旅サマリー細帯 ---------- */
     function renderTripStrip() {
         const el = document.getElementById("tripWideText");
@@ -195,6 +207,7 @@ initSidebarToggle();
     document.addEventListener("DOMContentLoaded", function () {
         renderPortalProgress();
         renderTripStrip();
+        injectAppHeader();
         renderUnvisitedGrouped();
         initCastleSearch();
         registerSW();
