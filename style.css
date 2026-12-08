@@ -1109,3 +1109,14 @@ select:focus, input[type="date"]:focus {
 /* その他 */
 a { color: #81c784; }
 .region-title { color: var(--ds-text); }
+
+/* --- Design System 仕上げ (2026-12-09) --- */
+body, select, input, button, label { font-size: 1rem; }
+.list-header { background: var(--ds-surface-2); color: var(--ds-text); }
+.calendar-grid { background-color: var(--ds-border); }
+.sidebar { background: #1a1a1a; }
+.delete-header { background-color: rgba(211, 47, 47, 0.15); color: var(--ds-text); }
+.delete-action-area { background: rgba(211, 47, 47, 0.10); }
+.delete-item { color: var(--ds-text); }
+.delete-item:hover { background-color: rgba(211, 47, 47, 0.12); }
+.remaining-count span { color: #ef5350; }

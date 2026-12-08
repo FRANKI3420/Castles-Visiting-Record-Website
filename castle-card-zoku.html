@@ -14,7 +14,7 @@
     <h1>城カード(続100名城)取得記録</h1>
 
     <div class="mapzone" id="mapzone">
-        <button onclick="setCurrentLocation()" style="font-size: 20px;">現在地へ</button>
+        <button onclick="setCurrentLocation()">現在地へ</button>
         <div id="map-container">
             <!-- 地図を表示するためのコンテナ -->
             <div id="map"></div>
@@ -32,8 +32,8 @@
             </div>
 
 
-            <label for="region" style="font-size: 20px;">段数選択:</label>
-            <select id="region" name="region" style="font-size: 20px;">
+            <label for="region">段数選択:</label>
+            <select id="region" name="region">
                 <option value="catsle_card_zoku.csv">全弾表示</option>
                 <option value="zoku1dan.csv">第1弾</option>
                 <option value="zoku2dan.csv">第2弾</option>
@@ -50,14 +50,14 @@
 
             <div style="margin: 10px 0;"></div>
 
-            <label for="catsle" style="font-size: 20px;">お城選択:</label>
-            <select id="catsle" name="catsle" style="font-size: 20px;">
+            <label for="catsle">お城選択:</label>
+            <select id="catsle" name="catsle">
             </select>
             <br>
 
             <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
-            <button onclick="saveData()" style="font-size: 20px;">データを保存</button>
+            <button onclick="saveData()">データを保存</button>
 
             <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
             <div class="panel-header">

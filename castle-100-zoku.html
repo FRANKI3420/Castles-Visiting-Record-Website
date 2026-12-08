@@ -28,7 +28,7 @@
     <h1>続100名城訪問記録</h1>
     <div>
         <div class="mapzone" id="mapzone">
-            <button onclick="setCurrentLocation()" style="font-size: 20px;">現在地へ</button>
+            <button onclick="setCurrentLocation()">現在地へ</button>
             <div id="map-container">
                 <!-- 地図を表示するためのコンテナ -->
                 <div id="map"></div>
@@ -66,8 +66,8 @@
                     <div id="calendarGrid" class="calendar-grid"></div>
                 </section>
 
-                <label for="region" style="font-size: 20px;">エリア選択:</label>
-                <select id="region" name="region" style="font-size: 20px;">
+                <label for="region">エリア選択:</label>
+                <select id="region" name="region">
                     <option value="未選択">未選択</option>
                     <option value="北海道・東北地方">北海道・東北地方</option>
                     <option value="関東・甲信越地方">関東・甲信越地方</option>
@@ -79,20 +79,20 @@
                 <br>
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
-                <label for="catsle" style="font-size: 20px;">お城選択:</label>
-                <select id="catsle" name="catsle" style="font-size: 20px;">
+                <label for="catsle">お城選択:</label>
+                <select id="catsle" name="catsle">
                 </select>
 
                 <br>
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
-                <label for="selectedDate" style="font-size: 20px;">訪れた日付の選択:</label>
-                <input type="date" id="selectedDate" name="selectedDate" style="font-size: 20px;">
+                <label for="selectedDate">訪れた日付の選択:</label>
+                <input type="date" id="selectedDate" name="selectedDate">
 
                 <br>
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
-                <button onclick="saveData()" style="font-size: 20px;">データを保存</button>
+                <button onclick="saveData()">データを保存</button>
                 <br>
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
                 <hr class="divider">
