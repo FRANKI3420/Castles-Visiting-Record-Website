@@ -59,6 +59,7 @@ document.getElementById("region").addEventListener("change", function () {
 function toggleUnvisitedList() {
     const nameListDiv = document.getElementById("nameList");
     const btn = document.getElementById("btn-toggle-unvisited");
+    if (!nameListDiv || !btn) return;
 
     // 中身が空（非表示状態）なら表示する
     if (nameListDiv.innerHTML === "") {
@@ -192,12 +193,6 @@ function saveData() {
     // ローカルストレージに保存
     localStorage.setItem(STORAGE_KEY, JSON.stringify(storedData));
 
-    // 登城したらスタンプも押印済みにする（未登録の場合のみ）
-    const stampsNow = getStamps();
-    if (!stampsNow.some(function (s) { return String(s.castleId) === String(id); })) {
-        stampsNow.push({ castleId: String(id), date: selectedDate });
-        localStorage.setItem(getStampKey(), JSON.stringify(stampsNow));
-    }
 
     // 選択された城名に対応する緯度経度を取得
     // const castleLocations = parseCSV(csvData);
@@ -220,7 +215,6 @@ function saveData() {
 }
 
 function displayStoredData() {
-    migrateStampsOnce();
     const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     storedData.sort((a, b) => a.castleId - b.castleId);
 
@@ -254,16 +248,13 @@ function displayStoredData() {
 
     createVisitChart(storedData);
     // displayStoredData と displayStoredData2 両方のループ内を修正
-    const stampSet = getStampSet();
     storedData.forEach(function (data) {
-        const stamped = stampSet.has(String(data.castleId));
         savedDataDiv.innerHTML += `
     <div class="castle-item">
         <span class="id-badge">${data.castleId}</span>
         <div class="castle-info">
             <a href="#" class="castle-link2">${data.castleName}</a>
             <span class="visit-date">${data.date}</span>
-            <button class="stamp-btn ${stamped ? "on" : ""}" onclick="toggleStamp('${data.castleId}')">${stamped ? "🟠 押印済" : "⚪ 未押印"}</button>
         </div>
     </div>`;
     });
@@ -271,7 +262,6 @@ function displayStoredData() {
     // 💡 重要：HTMLを書き換えた直後に、イベントリスナーを再設定する必要があります
     rebindCastleLinks();
     getAllCastleIds();
-    renderStampSummary();
 }
 
 
@@ -312,16 +302,13 @@ function displayStoredData2() {
 
 
     // displayStoredData と displayStoredData2 両方のループ内を修正
-    const stampSet = getStampSet();
     storedData.forEach(function (data) {
-        const stamped = stampSet.has(String(data.castleId));
         savedDataDiv.innerHTML += `
     <div class="castle-item">
         <span class="id-badge">${data.castleId}</span>
         <div class="castle-info">
             <a href="#" class="castle-link2">${data.castleName}</a>
             <span class="visit-date">${data.date}</span>
-            <button class="stamp-btn ${stamped ? "on" : ""}" onclick="toggleStamp('${data.castleId}')">${stamped ? "🟠 押印済" : "⚪ 未押印"}</button>
         </div>
     </div>`;
     });
@@ -329,7 +316,6 @@ function displayStoredData2() {
     // 💡 重要：HTMLを書き換えた直後に、イベントリスナーを再設定する必要があります
     rebindCastleLinks();
     getAllCastleIds();
-    renderStampSummary();
 }
 
 
@@ -375,6 +361,7 @@ function getAllCastleIds() {
     const unregisteredNumbers = allNumbers.filter(number => !castleIds.includes(number.toString()));
 
     const nameListDiv = document.getElementById("nameList");
+    if (!nameListDiv) return;
 
     // ヘッダー部分（残り件数など）
     let html = `
@@ -469,7 +456,7 @@ function moveToCastleLocation(clickedCastleName) {
 
 function kakusu() {
     const nameListDiv = document.getElementById("nameList");
-    nameListDiv.innerHTML = null;
+    if (nameListDiv) nameListDiv.innerHTML = null;
 }
 
 function kakusu2() {
@@ -901,54 +888,4 @@ function getCatsleName(castleID) {
 
 function getCatsleID(selectedCastleValue) {
     return Object.keys(castleMasterList).find(key => castleMasterList[key] === selectedCastleValue);
-}
-/* ---------- スタンプ押印の記録（登城とは別管理） ---------- */
-function getStampKey() { return STORAGE_KEY + "_stamp"; }
-function getStamps() {
-    try { return JSON.parse(localStorage.getItem(getStampKey())) || []; } catch (e) { return []; }
-}
-function getStampSet() { return new Set(getStamps().map(function (s) { return String(s.castleId); })); }
-function toggleStamp(castleId) {
-    let stamps = getStamps();
-    const id = String(castleId);
-    if (stamps.some(function (s) { return String(s.castleId) === id; })) {
-        stamps = stamps.filter(function (s) { return String(s.castleId) !== id; });
-    } else {
-        const now = new Date();
-        const p = function (n) { return String(n).padStart(2, "0"); };
-        stamps.push({ castleId: id, date: now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate()) });
-    }
-    localStorage.setItem(getStampKey(), JSON.stringify(stamps));
-    displayStoredData();
-}
-
-/* 既存の登城記録はすべて押印済みとして初回だけ移行する */
-function migrateStampsOnce() {
-    const flagKey = STORAGE_KEY + "_stamp_init";
-    if (localStorage.getItem(flagKey)) return;
-    const visits = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    const stamps = getStamps();
-    const set = getStampSet();
-    visits.forEach(function (d) {
-        if (!set.has(String(d.castleId))) {
-            stamps.push({ castleId: String(d.castleId), date: d.date || "" });
-            set.add(String(d.castleId));
-        }
-    });
-    localStorage.setItem(getStampKey(), JSON.stringify(stamps));
-    localStorage.setItem(flagKey, "1");
-}
-
-function renderStampSummary() {
-    const div = document.getElementById("savedData");
-    if (!div) return;
-    let el = document.getElementById("stampSummary");
-    if (!el) {
-        el = document.createElement("div");
-        el.id = "stampSummary";
-        el.style.gridColumn = "1 / -1";
-        div.prepend(el);
-    }
-    const n = getStamps().length;
-    el.innerHTML = "🟠 スタンプ押印: <strong>" + n + "</strong> / 100（" + n + "%）";
 }

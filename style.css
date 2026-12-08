@@ -1125,10 +1125,6 @@ body, select, input, button, label { font-size: 1rem; }
 .app-header { display: flex; align-items: center; gap: 12px; padding: 10px 4px; margin-bottom: 8px; border-bottom: 1px solid var(--ds-border); }
 .app-back { color: #81c784; text-decoration: none; font-weight: bold; white-space: nowrap; }
 .app-title { color: var(--ds-sub); font-size: 0.85rem; }
-.stamp-btn { margin-top: 6px; font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; display: inline-block; }
-.stamp-btn.on { background: rgba(255, 143, 0, 0.18); border-color: #ff8f00; color: #ffb74d; }
-#stampSummary { text-align: center; color: var(--ds-sub); font-size: 0.9rem; padding: 4px; }
-#stampSummary strong { color: var(--ds-text); }
 
 /* 地図パネルの背景をダークに（旧グラデーション除去） */
 .mapzone { background: var(--ds-bg); box-shadow: none; }
