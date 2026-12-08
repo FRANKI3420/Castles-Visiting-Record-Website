@@ -1129,3 +1129,7 @@ body, select, input, button, label { font-size: 1rem; }
 .stamp-btn.on { background: rgba(255, 143, 0, 0.18); border-color: #ff8f00; color: #ffb74d; }
 #stampSummary { text-align: center; color: var(--ds-sub); font-size: 0.9rem; padding: 4px; }
 #stampSummary strong { color: var(--ds-text); }
+
+/* 地図パネルの背景をダークに（旧グラデーション除去） */
+.mapzone { background: var(--ds-bg); box-shadow: none; }
+.leaflet-container { background: #1a1a1a; }

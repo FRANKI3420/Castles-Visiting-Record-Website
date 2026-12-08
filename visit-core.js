@@ -192,6 +192,13 @@ function saveData() {
     // ローカルストレージに保存
     localStorage.setItem(STORAGE_KEY, JSON.stringify(storedData));
 
+    // 登城したらスタンプも押印済みにする（未登録の場合のみ）
+    const stampsNow = getStamps();
+    if (!stampsNow.some(function (s) { return String(s.castleId) === String(id); })) {
+        stampsNow.push({ castleId: String(id), date: selectedDate });
+        localStorage.setItem(getStampKey(), JSON.stringify(stampsNow));
+    }
+
     // 選択された城名に対応する緯度経度を取得
     // const castleLocations = parseCSV(csvData);
     const selectedCastleLocation = castleLocations.find(castle => castle.name === selectedCastle)?.location;
@@ -213,6 +220,7 @@ function saveData() {
 }
 
 function displayStoredData() {
+    migrateStampsOnce();
     const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     storedData.sort((a, b) => a.castleId - b.castleId);
 
@@ -913,6 +921,24 @@ function toggleStamp(castleId) {
     localStorage.setItem(getStampKey(), JSON.stringify(stamps));
     displayStoredData();
 }
+
+/* 既存の登城記録はすべて押印済みとして初回だけ移行する */
+function migrateStampsOnce() {
+    const flagKey = STORAGE_KEY + "_stamp_init";
+    if (localStorage.getItem(flagKey)) return;
+    const visits = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const stamps = getStamps();
+    const set = getStampSet();
+    visits.forEach(function (d) {
+        if (!set.has(String(d.castleId))) {
+            stamps.push({ castleId: String(d.castleId), date: d.date || "" });
+            set.add(String(d.castleId));
+        }
+    });
+    localStorage.setItem(getStampKey(), JSON.stringify(stamps));
+    localStorage.setItem(flagKey, "1");
+}
+
 function renderStampSummary() {
     const div = document.getElementById("savedData");
     if (!div) return;
