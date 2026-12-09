@@ -30,6 +30,48 @@ function initSidebarToggle() {
 // サイドバートグルを初期化
 initSidebarToggle();
 
+/* ---------- トースト通知（alert() の置き換え） ----------
+   保存・削除などの完了を、画面下部に数秒だけ出す帯で知らせる。
+   alert と違って操作の流れを止めない。削除・リセット時は
+   「元に戻す」ボタン付きで、押すと onAction が走る。 */
+function showToast(message, options) {
+    options = options || {};
+    let wrap = document.getElementById("toastWrap");
+    if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "toastWrap";
+        wrap.className = "toast-wrap";
+        document.body.appendChild(wrap);
+    }
+    wrap.innerHTML = "";
+    const toast = document.createElement("div");
+    toast.className = "toast" + (options.type === "error" ? " toast-error" : "");
+    const text = document.createElement("span");
+    text.className = "toast-text";
+    text.textContent = message;
+    toast.appendChild(text);
+    if (options.actionLabel && typeof options.onAction === "function") {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "toast-action";
+        btn.textContent = options.actionLabel;
+        btn.addEventListener("click", function () {
+            try { options.onAction(); } catch (e) { }
+            dismiss();
+        });
+        toast.appendChild(btn);
+    }
+    wrap.appendChild(toast);
+    let timer = null;
+    function dismiss() {
+        if (timer) clearTimeout(timer);
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }
+    timer = setTimeout(dismiss, options.duration || (options.actionLabel ? 6000 : 3500));
+    return dismiss;
+}
+if (typeof window !== "undefined") window.showToast = showToast;
+
 /* ============================================================
    CastleShared: 共通機能（全ページ共通で読み込む）
    ①ポータル進捗表示 ⑤未訪問の地域別表示
@@ -99,7 +141,7 @@ initSidebarToggle();
         if (path.endsWith("index.html") || path.endsWith("/")) return; // ポータル自身には付けない
         const h = document.createElement("div");
         h.className = "app-header";
-        h.innerHTML = '<a class="app-back" href="index.html">‹ ポータル</a><span class="app-title">🏰 コレクション記録</span>';
+        h.innerHTML = '<a class="app-back" href="index.html">‹ ポータル</a><span class="app-title">コレクション記録</span>';
         const content = document.querySelector(".content") || document.body;
         content.prepend(h);
     }
