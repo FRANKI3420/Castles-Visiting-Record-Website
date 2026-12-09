@@ -105,11 +105,18 @@ if (typeof window !== "undefined") window.showToast = showToast;
                 if (total) {
                     const rest = Math.max(total - count, 0);
                     const pct = Math.min(100, Math.round(count / total * 100));
-                    const text = count + " / " + total + unit + "（" + pct + "%" +
+                    const tail = " / " + total + unit + "（" + pct + "%" +
                         (rest > 0 ? "・残り" + rest : "") + (rest === 0 ? " 🎉全制覇" : "") + "）";
-                    el.innerHTML = text +
+                    el.innerHTML = '<span class="pcount">0</span>' + tail +
                         '<span class="progress-track"><span class="progress-fill' +
                         (rest === 0 ? " complete" : "") + '" style="width:' + pct + '%"></span></span>';
+                    const numEl = el.querySelector(".pcount");
+                    const t0 = performance.now(), dur = 650;
+                    (function step(t) {
+                        const p = Math.min(1, (t - t0) / dur);
+                        numEl.textContent = Math.round(count * (1 - Math.pow(1 - p, 3)));
+                        if (p < 1) requestAnimationFrame(step);
+                    })(t0);
                 } else {
                     el.textContent = count + unit + " 記録済み";
                 }
@@ -262,4 +269,40 @@ if (typeof window !== "undefined") window.showToast = showToast;
                 renderUnvisitedGrouped();
         }
     };
+})();
+
+
+/* ---------- 下部タブバー ---------- */
+(function () {
+    var TAB_CSS = [
+        ".tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:flex;background:rgba(24,24,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom)}",
+        ".tab-bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;color:#9e9e9e;text-decoration:none;font-size:.62rem;line-height:1.1;-webkit-tap-highlight-color:transparent}",
+        ".tab-bar a svg{width:21px;height:21px}",
+        ".tab-bar a.active{color:#8bc34a}",
+        ".tab-bar a:active{transform:scale(.94)}",
+        "body{padding-bottom:60px}"
+    ].join("");
+    function ic(paths) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+    }
+    var TABS = [
+        { href: "index.html", label: "ポータル", icon: ic('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>') },
+        { href: "castle-100.html", label: "100名城", icon: ic('<path d="M4 21v-9H2.8V8.2h2.7V5.6h2.9v2.6h2.4V5.6h2.4v2.6h2.4V5.6h2.9v2.6h2.7V12H20v9"/><path d="M10 21v-3.6a2 2 0 0 1 4 0V21"/><path d="M2.5 21h19"/>') },
+        { href: "castle-100-zoku.html", label: "続100名城", icon: ic('<path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/>') },
+        { href: "trips.html", label: "旅", icon: ic('<rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3.5 13h17"/>') }
+    ];
+    document.addEventListener("DOMContentLoaded", function () {
+        if (document.querySelector(".tab-bar")) return;
+        var st = document.createElement("style");
+        st.textContent = TAB_CSS;
+        document.head.appendChild(st);
+        var cur = (location.pathname.split("/").pop() || "index.html");
+        if (cur === "") cur = "index.html";
+        var nav = document.createElement("nav");
+        nav.className = "tab-bar";
+        nav.innerHTML = TABS.map(function (t) {
+            return '<a href="' + t.href + '"' + (t.href === cur ? ' class="active"' : "") + ">" + t.icon + "<span>" + t.label + "</span></a>";
+        }).join("");
+        document.body.appendChild(nav);
+    });
 })();

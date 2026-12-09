@@ -91,7 +91,16 @@
         .h1-icon svg { width: 28px; height: 28px; }
 
         .menu-progress { display:block; margin-top:6px; font-size:0.8rem; color: var(--sub-text); }
-                .progress-track { display:block; height:6px; margin-top:5px; background: rgba(255,255,255,0.15); border-radius:999px; overflow:hidden; }
+                @view-transition { navigation: auto; }
+        ::view-transition-old(root) { animation: vt-out .16s ease both; }
+        ::view-transition-new(root) { animation: vt-in .22s ease both; }
+        @keyframes vt-out { to { opacity: 0; } }
+        @keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+        @keyframes bar-grow { from { width: 0; } }
+        .progress-fill { animation: bar-grow .8s ease both; }
+        @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } }
+        .menu-card { animation: fade-up .35s ease both; }
+        .progress-track { display:block; height:6px; margin-top:5px; background: rgba(255,255,255,0.15); border-radius:999px; overflow:hidden; }
         .progress-fill { display:block; height:100%; background: linear-gradient(90deg, #4caf50, #8bc34a); border-radius:999px; }
         .progress-fill.complete { background: linear-gradient(90deg, #ffb300, #ffca28); }
         .menu-title {

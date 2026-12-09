@@ -45,8 +45,8 @@ async function uploadToDrive() {
         "storedData2": "続100名城訪問記録.json",
         "storedData3": "城カード_100名城.json",
         "storedData4": "城カード_続100名城.json",
-        "storedData5": "城メダル取得記録.json",
-        "storedData6": "御翔印取得記録.json",
+        "storedData5": "御翔印取得記録.json",
+        "storedData6": "城メダル取得記録.json",
         "storedData7": "御菓印取得記録.json",
         "storedData8": "全国タワーメダル取得記録.json"
     };

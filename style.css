@@ -1126,3 +1126,19 @@ body, select, input, button, label { font-size: 1rem; }
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* ============ アプリらしい動き ============ */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .16s ease both; }
+::view-transition-new(root) { animation: vt-in .22s ease both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } }
+.castle-item { animation: fade-up .35s ease both; }
+@keyframes bar-grow { from { width: 0; } }
+.progress-fill { animation: bar-grow .8s ease both; }
+button:active, .castle-item:active { transform: scale(.97); }
+button, .castle-item { transition: transform .08s ease; }
+/* 写真ギャラリーは細いバナー型に（配置の見直し） */
+.top-gallery { gap: 8px; margin: 10px 0 4px; }
+.top-gallery img { flex: 1; min-width: 0; max-width: none; width: 100%; height: 118px; object-fit: cover; border-radius: 10px; }
