@@ -192,23 +192,43 @@ if (typeof window !== "undefined") window.showToast = showToast;
     function renderUnvisitedGrouped() {
         const box = document.getElementById("unvisitedGrouped");
         if (!box) return;
-        let master = null, regionMap = null;
-        try { master = (typeof castleMasterList !== "undefined") ? castleMasterList : null; } catch (e) { }
+        let regionMap = null;
         try { regionMap = (typeof castleRegionMap !== "undefined") ? castleRegionMap : null; } catch (e) { }
+        const csv = box.getAttribute("data-csv");
+        if (csv) {
+            // カードページ用：発行されているカード（CSVの行）だけを対象にする
+            fetch(csv).then(function (r) { return r.text(); }).then(function (text) {
+                const master = {};
+                text.split(/\r?\n/).slice(1).forEach(function (line) {
+                    const p = line.split(",");
+                    if (p.length >= 2 && p[0].trim() !== "") master[p[0].trim()] = p[1].trim();
+                });
+                renderGrouped(box, master, regionMap);
+            }).catch(function () { });
+            return;
+        }
+        let master = null;
+        try { master = (typeof castleMasterList !== "undefined") ? castleMasterList : null; } catch (e) { }
         if (!master) return; // マスタがないページでは何もしない
+        renderGrouped(box, master, regionMap);
+    }
+
+    function renderGrouped(box, master, regionMap) {
         const key = box.getAttribute("data-key");
+        const title = box.getAttribute("data-title") || "🚩 未訪問のお城（地域別）";
+        const unit = box.getAttribute("data-unit") || "城";
         const visitedIds = new Set(readLS(key).map(function (d) { return String(d.castleId); }));
         const groups = {};
         const order = [];
         Object.keys(master).forEach(function (id) {
             if (visitedIds.has(String(id))) return;
-            const region = (regionMap && regionMap[id]) || "その他";
+            const region = (regionMap && (regionMap[id] || regionMap[String(id).split("_")[0]])) || "その他";
             if (!groups[region]) { groups[region] = []; order.push(region); }
             groups[region].push({ id: id, name: master[id] });
         });
         const total = order.reduce(function (sum, r) { return sum + groups[r].length; }, 0);
-        let html = "<div class='panel-header'><h3>🚩 未訪問のお城（地域別）</h3></div>" +
-            "<p class='remaining-count'>残り <span>" + total + "</span> 城</p>";
+        let html = "<div class='panel-header'><h3>" + esc(title) + "</h3></div>" +
+            "<p class='remaining-count'>残り <span>" + total + "</span> " + esc(unit) + "</p>";
         order.forEach(function (region) {
             html += "<h4 class='region-title'>" + esc(region) + "（" + groups[region].length + "）</h4><div class='castle-grid'>";
             groups[region].forEach(function (c) {

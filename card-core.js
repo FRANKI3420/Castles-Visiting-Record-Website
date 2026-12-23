@@ -4,6 +4,9 @@
    設定（STORAGE_KEY / csvFileName）と CASTLE_MASTER だけを持つ。
    parseCSV2 は続版の安全な実装に統一した。 */
 
+// common.js が読めていない場合の保険（通常は common.js の showToast を使う）
+if (typeof showToast === "undefined") { var showToast = function (m) { alert(m); }; }
+
 document.addEventListener("DOMContentLoaded", function () {
     // 1. UI制御の初期化
     const toggleButton = document.getElementById("toggleButton");
@@ -99,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function toggleUnvisitedList() {
     const nameListDiv = document.getElementById("nameList");
     const btn = document.getElementById("btn-toggle-unvisited");
+    if (!nameListDiv || !btn) return;
 
     // 中身が空（非表示状態）なら表示する
     if (nameListDiv.innerHTML === "") {
@@ -243,7 +247,7 @@ function saveData() {
     const selectedCastle = document.getElementById("catsle").value;
 
     if (selectedCastle.trim() === '') {
-        alert('城名が入力されていません。');
+        showToast('城名が入力されていません。', { type: 'error' });
         return;
     }
 
@@ -280,6 +284,7 @@ function saveData() {
     displayStoredData();  // 取得済みリスト（🏯 取得率など）を更新
     displayRecords();     // 削除用リストなどを更新
 
+    showToast("データが保存されました");
     console.log("データが保存されました:", storedData);
 }
 async function displayStoredData() {
@@ -354,6 +359,9 @@ async function displayStoredData() {
             }
         });
     });
+
+    // 未取得の地域別一覧を最新の記録で再描画
+    if (window.CastleShared) CastleShared.refresh();
 }
 
 
@@ -377,7 +385,7 @@ function moveToCastleLocation(clickedCastleName) {
 
         }, 3000);
     } else {
-        alert(`${clickedCastleName} の位置情報が見つかりませんでした。`);
+        showToast(`${clickedCastleName} の位置情報が見つかりませんでした。`, { type: 'error' });
     }
 }
 
@@ -441,7 +449,7 @@ function inputCSV() {
     const file = fileInput.files[0];
 
     if (!file) {
-        alert('CSVファイルを選択してください。');
+        showToast('CSVファイルを選択してください。', { type: 'error' });
         return;
     }
 
@@ -452,7 +460,7 @@ function inputCSV() {
         displayData(parsedData);
     };
     reader.onerror = function () {
-        alert('ファイルを読み込む際にエラーが発生しました。');
+        showToast('ファイルを読み込む際にエラーが発生しました。', { type: 'error' });
     };
     reader.readAsText(file, 'UTF-8');
     // ファイルが選ばれた後にボタンを表示
@@ -482,8 +490,10 @@ function displayData(data) {
 
 function addData() {
     // 追加データを表示する処理
-    alert(parsedData.map(item => `${item.id}, 城名: ${item.name}`).join('\n'));
-    alert("データが追加されました。");
+    const addedCount = parsedData.filter(item =>
+        !(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).some(existingItem => existingItem.castleName === item.name)
+    ).length;
+    showToast(addedCount > 0 ? `データを${addedCount}件追加しました。` : "追加するデータがありませんでした。");
 
     const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
@@ -520,6 +530,7 @@ function getAllCastleIds() {
     const unregisteredNumbers = allNumbers.filter(number => !castleIds.includes(number));
 
     const nameListDiv = document.getElementById("nameList");
+    if (!nameListDiv) return;
 
     // HTML組み立て開始
     let html = `
@@ -568,7 +579,7 @@ function getAllCastleIds() {
 
 function kakusu() {
     const nameListDiv = document.getElementById("nameList");
-    nameListDiv.innerHTML = null;
+    if (nameListDiv) nameListDiv.innerHTML = null;
 }
 function kakusu2() {
     const nameListDiv = document.getElementById("savedData");
@@ -582,10 +593,21 @@ function kakusu3() {
 
 
 function reset() {
+    const snapshot = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     const confirmation = confirm('ローカルストレージに保存されたデータをリセットします。よろしいですか？');
     if (confirmation) {
         localStorage.removeItem(STORAGE_KEY); // 特定のキーに関連付けられたデータを削除
-        alert('データがリセットされました。'); // リセット完了のメッセージを表示
+        // リセット完了をトーストで知らせ、元に戻すこともできる
+        showToast('データがリセットされました。', {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+                markers = [];
+                loadCSV();
+                displayStoredData();
+                displayRecords();
+            }
+        });
     }
     markers = [];
     loadCSV();
@@ -765,7 +787,7 @@ function getRcordList() {
 function remove() {
     const checkboxes = Array.from(document.querySelectorAll("input[type='checkbox']:checked")); // 配列に変換
     if (checkboxes.length === 0) {
-        alert("削除する記録を選択してください。");
+        showToast("削除する記録を選択してください。", { type: 'error' });
         return;
     }
 
@@ -776,6 +798,9 @@ function remove() {
 
         // チェックボックスで選択された城名を取得
         const selectedValues = checkboxes.map(checkbox => checkbox.value);
+
+        // 元に戻す用に、消す記録を取っておく
+        const deleted = storedData.filter(record => selectedValues.includes(record.castleName));
 
         // 選択された城名を除外して新しいデータを作成
         const updatedData = storedData.filter(record => !selectedValues.includes(record.castleName));
@@ -802,7 +827,20 @@ function remove() {
         displayRecords();
         displayStoredData();
 
-        alert("選択した記録が削除されました。");
+        // 削除完了をトーストで知らせ、元に戻すこともできる
+        showToast(`${deleted.length}件の記録を削除しました。`, {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                const current = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                deleted.forEach(function (rec) {
+                    if (!current.some(function (c) { return c.castleName === rec.castleName; })) current.push(rec);
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+                deleted.forEach(function (rec) { markerChangeColor(rec.castleName); });
+                displayRecords();
+                displayStoredData();
+            }
+        });
     }
 }
 

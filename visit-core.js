@@ -3,6 +3,9 @@
    ページ側ファイル（castle-100.js / castle-100-zoku.js）は
    設定（STORAGE_KEY / FIRST_ID / csvFileName）とマスタデータだけを持つ。 */
 
+// common.js が読めていない場合の保険（通常は common.js の showToast を使う）
+if (typeof showToast === "undefined") { var showToast = function (m) { alert(m); }; }
+
 // エリア紐付けデータ
 
 
@@ -160,7 +163,7 @@ function saveData() {
     // 入力されているかをチェック
     if (selectedCastle.trim() === '' || selectedDate.trim() === '') {
         // どちらかの入力が空の場合はエラーメッセージを表示するなどの処理を行う
-        alert('城名または日付が入力されていません。');
+        showToast('城名または日付が入力されていません。', { type: 'error' });
         return;
     }
 
@@ -208,7 +211,7 @@ function saveData() {
     displayStoredData();
     document.getElementById("region").dispatchEvent(new Event('change'));
 
-    alert("データが保存されました");
+    showToast("データが保存されました");
     console.log("データが保存されました:", storedData);
     displayRecords();
     createVisitChart(storedData);
@@ -262,6 +265,8 @@ function displayStoredData() {
     // 💡 重要：HTMLを書き換えた直後に、イベントリスナーを再設定する必要があります
     rebindCastleLinks();
     getAllCastleIds();
+    // 未訪問の地域別一覧を最新の記録で再描画
+    if (window.CastleShared) CastleShared.refresh();
 }
 
 
@@ -450,7 +455,7 @@ function moveToCastleLocation(clickedCastleName) {
 
         }, 3000);
     } else {
-        alert(`${clickedCastleName} の位置情報が見つかりませんでした。`);
+        showToast(`${clickedCastleName} の位置情報が見つかりませんでした。`, { type: 'error' });
     }
 }
 
@@ -532,10 +537,21 @@ function getRcordList(storageKey = STORAGE_KEY, title = "日本100名城") {
 }
 
 function reset() {
+    const snapshot = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     const confirmation = confirm('ローカルストレージに保存されたデータをリセットします。よろしいですか？');
     if (confirmation) {
         localStorage.removeItem(STORAGE_KEY); // 特定のキーに関連付けられたデータを削除
-        alert('データがリセットされました。'); // リセット完了のメッセージを表示
+        // リセット完了をトーストで知らせ、元に戻すこともできる
+        showToast('データがリセットされました。', {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+                markers = [];
+                loadCSV();
+                displayStoredData();
+                displayRecords();
+            }
+        });
     }
     markers = [];
     loadCSV();
@@ -590,7 +606,7 @@ function inputCSV() {
     const file = fileInput.files[0];
 
     if (!file) {
-        alert('CSVファイルを選択してください。');
+        showToast('CSVファイルを選択してください。', { type: 'error' });
         return;
     }
 
@@ -601,7 +617,7 @@ function inputCSV() {
         displayData(parsedData);
     };
     reader.onerror = function () {
-        alert('ファイルを読み込む際にエラーが発生しました。');
+        showToast('ファイルを読み込む際にエラーが発生しました。', { type: 'error' });
     };
     reader.readAsText(file, 'UTF-8');
     // ファイルが選ばれた後にボタンを表示
@@ -637,8 +653,10 @@ function displayData(data) {
 
 function addData() {
     // 追加データを表示する処理
-    alert(parsedData.map(item => `${item.id}, 城名: ${item.name}, 日付: ${item.date}`).join('\n'));
-    alert("データが追加されました。");
+    const addedCount = parsedData.filter(item =>
+        !(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).some(existingItem => existingItem.castleName === item.name)
+    ).length;
+    showToast(addedCount > 0 ? `データを${addedCount}件追加しました。` : "追加するデータがありませんでした。");
 
     const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
@@ -779,7 +797,7 @@ function displayRecords() {
 function remove() {
     const checkboxes = Array.from(document.querySelectorAll("input[type='checkbox']:checked")); // 配列に変換
     if (checkboxes.length === 0) {
-        alert("削除する記録を選択してください。");
+        showToast("削除する記録を選択してください。", { type: 'error' });
         return;
     }
 
@@ -790,6 +808,9 @@ function remove() {
 
         // チェックボックスで選択された城名を取得
         const selectedValues = checkboxes.map(checkbox => checkbox.value);
+
+        // 元に戻す用に、消す記録を取っておく
+        const deleted = storedData.filter(record => selectedValues.includes(record.castleName));
 
         // 選択された城名を除外して新しいデータを作成
         const updatedData = storedData.filter(record => !selectedValues.includes(record.castleName));
@@ -820,7 +841,22 @@ function remove() {
         displayStoredData();
         getRcordList();
 
-        alert("選択した記録が削除されました。");
+        // 削除完了をトーストで知らせ、元に戻すこともできる
+        showToast(`${deleted.length}件の記録を削除しました。`, {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                const current = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                deleted.forEach(function (rec) {
+                    if (!current.some(function (c) { return c.castleName === rec.castleName; })) current.push(rec);
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+                deleted.forEach(function (rec) { markerChangeColor(rec.castleName); });
+                document.getElementById("region").dispatchEvent(new Event('change'));
+                displayRecords();
+                displayStoredData();
+                getRcordList();
+            }
+        });
     }
 }
 
