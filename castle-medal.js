@@ -5,7 +5,7 @@ const DOWNLOAD_NAME = 'catsle_medal.csv';
 const LABEL = '城名';
 const ICON_DEFAULT = 'img/medaru.png';
 const ICON_DONE = 'img/get.jpeg';
-const BADGE_ICON = '🪙';
+const BADGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 9L5 3h5l2 4 2-4h5l-3.5 6"/></svg>';
 const LIST_TITLE = '未取得の城メダル一覧';
 const DELETE_TITLE = '削除する記録の選択';
 const ITEM_NAME = '城メダル';

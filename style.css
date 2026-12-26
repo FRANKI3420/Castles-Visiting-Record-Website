@@ -233,7 +233,7 @@ input[type="date"]:focus {
 
 .badge-number strong {
     font-size: 2.5rem;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
     color: #fff;
     vertical-align: middle;
 }
@@ -254,7 +254,7 @@ input[type="date"]:focus {
 
 /* 統計コンテナ */
 .stats-container {
-    border-radius: 15px;
+    border-radius: var(--ds-radius);
     padding: 20px;
     margin-bottom: 25px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -291,7 +291,7 @@ input[type="date"]:focus {
 .progress-bar-bg {
     width: 100%;
     height: 12px;
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
     overflow: hidden;
     margin-bottom: 8px;
 }
@@ -299,7 +299,7 @@ input[type="date"]:focus {
 /* プログレスバーの中身（動く部分） */
 .progress-bar-fill {
     height: 100%;
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
     transition: width 1s ease-in-out;
     /* アニメーション */
 }
@@ -343,7 +343,7 @@ header h1 {
     max-width: 45%;
     /* 横に2枚並ぶように制限 */
     height: auto;
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
 }
 
 
@@ -544,7 +544,7 @@ button:hover {
 /* copy */
 
 body {
-    font-family: YuGothic, "游ゴシック体", "Yu Gothic", "ヒラギノ角ゴ Pro", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
     letter-spacing: .025em;
     line-height: 1.8;
 }
@@ -839,7 +839,7 @@ body {
     /* 高さを固定して揃える */
     overflow: hidden;
     /* 枠からはみ出た画像を隠す */
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
     /* 角を丸くする */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -965,7 +965,7 @@ html, body {
 }
 
 body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
 }
 
 h1, header h1 {
@@ -1027,7 +1027,7 @@ select:focus, input[type="date"]:focus {
 .castle-item {
     background: var(--ds-surface);
     border: 1px solid var(--ds-border);
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
     color: var(--ds-text);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
@@ -1104,7 +1104,7 @@ body, select, input, button, label { font-size: 1rem; }
     color: var(--ds-text);
     border: 1px solid var(--ds-border);
     border-left: 4px solid var(--ds-accent);
-    border-radius: 10px;
+    border-radius: var(--ds-radius);
     padding: 12px 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     font-size: 0.95rem;
@@ -1141,4 +1141,241 @@ button:active, .castle-item:active { transform: scale(.97); }
 button, .castle-item { transition: transform .08s ease; }
 /* 写真ギャラリーは細いバナー型に（配置の見直し） */
 .top-gallery { gap: 8px; margin: 10px 0 4px; }
-.top-gallery img { flex: 1; min-width: 0; max-width: none; width: 100%; height: 118px; object-fit: cover; border-radius: 10px; }
+.top-gallery img { flex: 1; min-width: 0; max-width: none; width: 100%; height: 118px; object-fit: cover; border-radius: var(--ds-radius); }
+
+/* ---------- ポータル（旧 index.html 内蔵スタイルを移設） ---------- */
+body.portal {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+body.portal h1 {
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+body.portal /* メインメニュー：タイル型 */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+body.portal .menu-card {
+            background: var(--card-bg);
+            padding: 20px 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 1px solid #333;
+        }
+body.portal .menu-card:active {
+            transform: scale(0.95);
+            background: #252525;
+        }
+body.portal .menu-card.wide {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            text-align: left;
+        }
+body.portal .menu-card.wide .icon { font-size: 1.3rem; margin-bottom: 0; }
+body.portal .menu-card.wide .menu-title { text-align: left; white-space: nowrap; }
+body.portal .menu-card.wide .wide-summary { margin-left: auto; font-size: 0.75rem; color: var(--sub-text); text-align: right; }
+body.portal .icon {
+            margin-bottom: 10px;
+            color: #8bc34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+body.portal .icon svg { width: 34px; height: 34px; }
+body.portal .menu-card.wide .icon svg { width: 22px; height: 22px; }
+body.portal .h1-icon { display: inline-flex; vertical-align: -5px; color: #8bc34a; }
+body.portal .h1-icon svg { width: 28px; height: 28px; }
+body.portal .menu-progress { display:block; margin-top:6px; font-size:0.8rem; color: var(--sub-text); }
+body.portal ::view-transition-old(root) { animation: vt-out .16s ease both; }
+body.portal ::view-transition-new(root) { animation: vt-in .22s ease both; }
+body.portal to { opacity: 0; }
+body.portal from { opacity: 0; transform: translateY(8px); }
+body.portal from { width: 0; }
+body.portal .progress-fill { animation: bar-grow .8s ease both; }
+body.portal from { opacity: 0; transform: translateY(6px); }
+body.portal .menu-card { animation: fade-up .35s ease both; }
+body.portal .progress-track { display:block; height:6px; margin-top:5px; background: rgba(255,255,255,0.15); border-radius:999px; overflow:hidden; }
+body.portal .progress-fill { display:block; height:100%; background: linear-gradient(90deg, #4caf50, #8bc34a); border-radius:999px; }
+body.portal .progress-fill.complete { background: linear-gradient(90deg, #ffb300, #ffca28); }
+body.portal .menu-title {
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+body.portal /* リストセクション */
+        .section-title {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin: 20px 0 10px 5px;
+            text-transform: uppercase;
+        }
+body.portal /* 同期ボタン */
+        .auth-section {
+            margin-top: 30px;
+            padding: 10px;
+        }
+body.portal #authBtn {
+            width: 100%;
+            padding: 14px;
+            cursor: pointer;
+            background: #34495e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+body.portal #backupStatus {
+            font-size: 11px;
+            color: var(--sub-text);
+            text-align: center;
+            margin-top: 10px;
+        }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes bar-grow { from { width: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* ============================================================
+   UIポリッシュ（プロフェッショナル化 A+B+C）
+   トークン・フォーム・シート・FAB・スケルトン・空状態など
+   ============================================================ */
+:root {
+    --ds-radius-s: 8px;
+    --ds-danger: #e05252;
+    --ds-font: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
+}
+body { font-family: var(--ds-font); -webkit-font-smoothing: antialiased; }
+
+/* 見出しアイコン（絵文字の置き換え） */
+.h-icon { display: inline-flex; vertical-align: -3px; margin-right: 6px; color: var(--ds-accent-2); }
+.h-icon svg { width: 19px; height: 19px; }
+.panel-header h3, .control-panel h3, .unvisited-grouped-panel h3 { display: flex; align-items: center; }
+.complete-text { color: var(--ds-gold); font-weight: bold; }
+
+/* スティッキーヘッダー */
+.app-header {
+    position: sticky; top: 0; z-index: 1100;
+    background: rgba(18, 18, 18, .88);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: 12px 4px; margin: 0 -4px 8px;
+}
+
+/* フォーム部品の統一 */
+select, input[type="date"], input[type="text"], input[type="search"] {
+    appearance: none; -webkit-appearance: none;
+    background: var(--ds-surface-2); color: var(--ds-text);
+    border: 1px solid var(--ds-border); border-radius: var(--ds-radius-s);
+    padding: 10px 12px; font-size: 1rem; font-family: var(--ds-font);
+    min-height: 44px; box-sizing: border-box;
+}
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239e9e9e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
+    padding-right: 34px;
+}
+select:focus, input[type="date"]:focus, input[type="text"]:focus, input[type="search"]:focus {
+    outline: none; border-color: var(--ds-accent-2);
+    box-shadow: 0 0 0 3px rgba(139, 195, 74, .25);
+}
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.7); }
+button { font-family: var(--ds-font); min-height: 40px; }
+:focus-visible { outline: 2px solid var(--ds-accent-2); outline-offset: 2px; }
+
+/* 記録リストの階層 */
+.castle-item { border-radius: var(--ds-radius-s); }
+.year-sep {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 10px;
+    color: var(--ds-sub); font-size: .8rem; font-weight: bold; margin: 10px 0 2px;
+}
+.year-sep::after { content: ""; flex: 1; border-top: 1px solid var(--ds-border); }
+
+/* 空状態 */
+.empty-state {
+    grid-column: 1 / -1; text-align: center; color: var(--ds-sub);
+    padding: 36px 16px; border: 1px dashed var(--ds-border); border-radius: var(--ds-radius);
+}
+.empty-state svg { width: 40px; height: 40px; color: var(--ds-border); margin-bottom: 8px; }
+.empty-state p { margin: 4px 0; font-size: .9rem; }
+
+/* スケルトン（読み込み中） */
+.skeleton-item {
+    height: 52px; border-radius: var(--ds-radius-s);
+    background: linear-gradient(100deg, var(--ds-surface) 40%, var(--ds-surface-2) 50%, var(--ds-surface) 60%);
+    background-size: 200% 100%; animation: skeleton-shimmer 1.2s infinite;
+}
+@keyframes skeleton-shimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+
+/* ボトムシート（確認・登録共通） */
+.sheet-wrap { position: fixed; inset: 0; z-index: 1300; visibility: hidden; }
+.sheet-wrap.open { visibility: visible; }
+.sheet-backdrop {
+    position: absolute; inset: 0; background: rgba(0, 0, 0, .55);
+    opacity: 0; transition: opacity .22s ease;
+}
+.sheet-wrap.open .sheet-backdrop { opacity: 1; }
+.sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: var(--ds-surface); border-top: 1px solid var(--ds-border);
+    border-radius: 18px 18px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(105%); transition: transform .24s cubic-bezier(.32, .72, .24, 1);
+    max-height: 86vh; overflow-y: auto; box-sizing: border-box;
+}
+.sheet-wrap.open .sheet { transform: translateY(0); }
+.sheet-grab { width: 40px; height: 4px; border-radius: 2px; background: var(--ds-border); margin: 2px auto 14px; }
+.sheet-message { color: var(--ds-text); font-size: 1rem; line-height: 1.6; margin: 0 0 16px; text-align: center; }
+.sheet-btn {
+    display: block; width: 100%; padding: 13px; margin-top: 10px;
+    border-radius: var(--ds-radius); border: 1px solid var(--ds-border);
+    background: var(--ds-surface-2); color: var(--ds-text); font-size: 1rem; cursor: pointer;
+}
+.sheet-btn.sheet-ok { background: var(--ds-accent); border-color: var(--ds-accent); color: #fff; font-weight: bold; }
+.sheet-btn.sheet-danger { background: var(--ds-danger); border-color: var(--ds-danger); }
+.sheet-close {
+    position: absolute; top: 10px; right: 12px; width: 36px; height: 36px;
+    border: none; background: var(--ds-surface-2); color: var(--ds-sub);
+    border-radius: 50%; font-size: 1.1rem; cursor: pointer; min-height: 36px;
+}
+body.sheet-open { overflow: hidden; }
+.record-sheet .control-panel { margin: 0; box-shadow: none; border: none; background: transparent; padding: 0; }
+
+/* 登録FAB */
+.fab-record {
+    position: fixed; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 1150;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--ds-accent); color: #fff; border: none; cursor: pointer;
+    padding: 13px 18px; border-radius: 999px; font-size: .95rem; font-weight: bold;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+}
+.fab-record svg { width: 18px; height: 18px; }
+.fab-record:active { transform: scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+    .sheet, .sheet-backdrop { transition: none; }
+    .skeleton-item { animation: none; }
+}
+.badge-icon svg { width: 34px; height: 34px; color: var(--ds-accent-2); }

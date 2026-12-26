@@ -7,7 +7,7 @@ const NAME_FIELD = 'castleName';
 const SELECT_ID = 'catsle';
 const ITEM_LABEL = '御菓印';
 const NAME_LABEL = 'お店';
-const BADGE_ICON = '🍡';
+const BADGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21L14 12"/><circle cx="15.5" cy="10.5" r="3"/><circle cx="18.5" cy="6.5" r="2.6"/></svg>';
 const BADGE_LABEL = '御菓印 COLLECTION';
 const CSV_HEADER = ['御菓印ID', '店舗名'];
 const ICON_DEFAULT = 'img/wagashi.png';

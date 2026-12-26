@@ -72,6 +72,42 @@ function showToast(message, options) {
 }
 if (typeof window !== "undefined") window.showToast = showToast;
 
+/* ---------- 確認シート（confirm() の置き換え） ----------
+   下からスライドするシートで確認する。Promise<boolean> を返す。
+   options: { okLabel, cancelLabel, danger } */
+window.CastleUI = window.CastleUI || {};
+window.CastleUI.confirm = function (message, options) {
+    options = options || {};
+    return new Promise(function (resolve) {
+        const old = document.getElementById("confirmSheetWrap");
+        if (old) old.remove();
+        const wrap = document.createElement("div");
+        wrap.id = "confirmSheetWrap";
+        wrap.className = "sheet-wrap";
+        wrap.innerHTML =
+            '<div class="sheet-backdrop"></div>' +
+            '<div class="sheet" role="alertdialog" aria-modal="true">' +
+            '<div class="sheet-grab"></div>' +
+            '<p class="sheet-message"></p>' +
+            '<button type="button" class="sheet-btn sheet-ok' + (options.danger ? " sheet-danger" : "") + '"></button>' +
+            '<button type="button" class="sheet-btn sheet-cancel"></button>' +
+            "</div>";
+        wrap.querySelector(".sheet-message").textContent = message;
+        wrap.querySelector(".sheet-ok").textContent = options.okLabel || "OK";
+        wrap.querySelector(".sheet-cancel").textContent = options.cancelLabel || "キャンセル";
+        document.body.appendChild(wrap);
+        requestAnimationFrame(function () { wrap.classList.add("open"); });
+        function close(result) {
+            wrap.classList.remove("open");
+            setTimeout(function () { if (wrap.parentNode) wrap.remove(); }, 220);
+            resolve(result);
+        }
+        wrap.querySelector(".sheet-ok").addEventListener("click", function () { close(true); });
+        wrap.querySelector(".sheet-cancel").addEventListener("click", function () { close(false); });
+        wrap.querySelector(".sheet-backdrop").addEventListener("click", function () { close(false); });
+    });
+};
+
 /* ============================================================
    CastleShared: 共通機能（全ページ共通で読み込む）
    ①ポータル進捗表示 ⑤未訪問の地域別表示
@@ -106,7 +142,7 @@ if (typeof window !== "undefined") window.showToast = showToast;
                     const rest = Math.max(total - count, 0);
                     const pct = Math.min(100, Math.round(count / total * 100));
                     const tail = " / " + total + unit + "（" + pct + "%" +
-                        (rest > 0 ? "・残り" + rest : "") + (rest === 0 ? " 🎉全制覇" : "") + "）";
+                        (rest > 0 ? "・残り" + rest : "") + (rest === 0 ? ' <span class="complete-text">全制覇</span>' : "") + "）";
                     el.innerHTML = '<span class="pcount">0</span>' + tail +
                         '<span class="progress-track"><span class="progress-fill' +
                         (rest === 0 ? " complete" : "") + '" style="width:' + pct + '%"></span></span>';
@@ -215,7 +251,7 @@ if (typeof window !== "undefined") window.showToast = showToast;
 
     function renderGrouped(box, master, regionMap) {
         const key = box.getAttribute("data-key");
-        const title = box.getAttribute("data-title") || "🚩 未訪問のお城（地域別）";
+        const title = box.getAttribute("data-title") || "未訪問のお城（地域別）";
         const unit = box.getAttribute("data-unit") || "城";
         const visitedIds = new Set(readLS(key).map(function (d) { return String(d.castleId); }));
         const groups = {};
@@ -227,7 +263,8 @@ if (typeof window !== "undefined") window.showToast = showToast;
             groups[region].push({ id: id, name: master[id] });
         });
         const total = order.reduce(function (sum, r) { return sum + groups[r].length; }, 0);
-        let html = "<div class='panel-header'><h3>" + esc(title) + "</h3></div>" +
+        const flagIcon = '<span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>';
+        let html = "<div class='panel-header'><h3>" + flagIcon + esc(title) + "</h3></div>" +
             "<p class='remaining-count'>残り <span>" + total + "</span> " + esc(unit) + "</p>";
         order.forEach(function (region) {
             html += "<h4 class='region-title'>" + esc(region) + "（" + groups[region].length + "）</h4><div class='castle-grid'>";
@@ -318,11 +355,75 @@ if (typeof window !== "undefined") window.showToast = showToast;
         document.head.appendChild(st);
         var cur = (location.pathname.split("/").pop() || "index.html");
         if (cur === "") cur = "index.html";
+        var TAB_OF = {
+            "castle-card-100.html": "castle-100.html",
+            "castle-card-zoku.html": "castle-100-zoku.html",
+            "castle-medal.html": "index.html",
+            "tower.html": "index.html",
+            "goshoin.html": "index.html",
+            "gokain.html": "index.html"
+        };
+        if (TAB_OF[cur]) cur = TAB_OF[cur];
         var nav = document.createElement("nav");
         nav.className = "tab-bar";
         nav.innerHTML = TABS.map(function (t) {
             return '<a href="' + t.href + '"' + (t.href === cur ? ' class="active"' : "") + ">" + t.icon + "<span>" + t.label + "</span></a>";
         }).join("");
         document.body.appendChild(nav);
+    });
+})();
+
+
+/* ---------- 登録FAB＋ボトムシート ----------
+   .control-panel があるページでは、右下の「＋ 記録する」ボタンから
+   登録フォームを下部シートで開けるようにする。フォーム要素そのものを
+   移動するので、既存のイベントやIDはそのまま生きる。 */
+(function () {
+    document.addEventListener("DOMContentLoaded", function () {
+        var panel = document.querySelector(".control-panel");
+        if (!panel || document.querySelector(".fab-record")) return;
+        var placeholder = document.createComment("control-panel-home");
+        panel.parentNode.insertBefore(placeholder, panel);
+
+        var wrap = document.createElement("div");
+        wrap.className = "sheet-wrap record-sheet-wrap";
+        wrap.innerHTML = '<div class="sheet-backdrop"></div>' +
+            '<div class="sheet record-sheet"><div class="sheet-grab"></div>' +
+            '<button type="button" class="sheet-close" aria-label="閉じる">×</button>' +
+            '<div class="record-sheet-body"></div></div>';
+        document.body.appendChild(wrap);
+        var sheetBody = wrap.querySelector(".record-sheet-body");
+
+        var fab = document.createElement("button");
+        fab.type = "button";
+        fab.className = "fab-record";
+        fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>記録する</span>';
+        document.body.appendChild(fab);
+
+        function open() {
+            sheetBody.appendChild(panel);
+            wrap.classList.add("open");
+            document.body.classList.add("sheet-open");
+        }
+        function close() {
+            if (!wrap.classList.contains("open")) return;
+            wrap.classList.remove("open");
+            document.body.classList.remove("sheet-open");
+            setTimeout(function () {
+                if (placeholder.parentNode) placeholder.parentNode.insertBefore(panel, placeholder.nextSibling);
+            }, 220);
+        }
+        fab.addEventListener("click", open);
+        wrap.querySelector(".sheet-backdrop").addEventListener("click", close);
+        wrap.querySelector(".sheet-close").addEventListener("click", close);
+
+        // 保存完了のトーストが出たらシートを自動で閉じる
+        var origToast = window.showToast;
+        if (typeof origToast === "function") {
+            window.showToast = function (message, options) {
+                if (message && (String(message).indexOf("保存") !== -1) && !(options && options.type === "error")) close();
+                return origToast(message, options);
+            };
+        }
     });
 })();

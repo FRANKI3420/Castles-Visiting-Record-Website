@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#121212">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>城メダル記録サイト</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -25,14 +26,17 @@
 
             <div class="image-container">
                 <div class="image-box">
-                    <img src="img/medaru_machine.jpg" alt="御翔印">
+                    <img src="img/medaru_machine.jpg" alt="城メダル販売機">
                 </div>
                 <!-- <div class="image-box">
-                                <img src="img/peach.jpg?v=2" alt="御翔印2">
+                                <img src="img/peach.jpg?v=2" alt="城メダル">
                             </div> -->
             </div>
 
             <div id="dannData"></div>
+
+            <section class="control-panel">
+<h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>記録を登録する</h3>
 
             <label for="catsle">お城選択:</label>
             <select id="catsle" name="catsle">
@@ -41,22 +45,23 @@
             <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
             <button onclick="saveData()">データを保存</button>
+</section>
 
             <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
             <div class="panel-header">
-                <h3>📊 訪問データの表示</h3>
+                <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span>訪問データの表示</h3>
             </div>
             <button onclick="displayStoredData()">保存データを表示</button>
             <button onclick="kakusu2()">非表示</button>
 
             <!-- <button onclick="displayStoredData2()">保存データを表示(日付順)</button> -->
-            <div id="savedData"></div>
+            <div id="savedData"><div class="skeleton-item"></div><div class="skeleton-item"></div><div class="skeleton-item"></div><div class="skeleton-item"></div></div>
             <div style="margin: 30px 0;"></div> <!-- 縦の隙間 -->
 
             <section class="unvisited-panel">
                 <div class="panel-header">
-                    <h3>🚩 未取得のお城メダル</h3>
+                    <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>未取得のお城メダル</h3>
                 </div>
                 <button id="btn-toggle-unvisited" onclick="toggleUnvisitedList()" class="btn-outline full-width">
                     未取得のお城メダルを表示
@@ -66,7 +71,7 @@
 
             <section class="admin-panel">
                 <div class="panel-header">
-                    <h3>⚙️ データ管理</h3>
+                    <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>データ管理</h3>
                 </div>
 
                 <div class="admin-sub-section">
@@ -122,5 +127,5 @@
             font-size: 1.5rem;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             z-index: 1000;
-        ">🏠</a>
+        "><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
 </body>

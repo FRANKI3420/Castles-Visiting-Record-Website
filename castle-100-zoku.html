@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#121212">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日本続100名城訪問記録サイト</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -49,14 +50,14 @@
                 <!-- </div> -->
 
                 <div id="image-container" class="top-gallery">
-                    <img id="image1" src="img/gujo.jpg" alt="備中松山城" decoding="async">
-                    <img id="image1" src="img/tsunomre.jpg?v=2" alt="角牟礼城" decoding="async" loading="lazy">
+                    <img src="img/gujo.jpg" alt="郡上八幡城" decoding="async">
+                    <img src="img/tsunomre.jpg?v=2" alt="角牟礼城" decoding="async" loading="lazy">
                     <!-- <img id="image2" src="img/ueda.jpg" alt="上田城" decoding="async" loading="lazy"> -->
                 </div>
 
                 <section class="calendar-panel">
                     <div class="panel-header">
-                        <h3>📅 登城カレンダー</h3>
+                        <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>登城カレンダー</h3>
                         <div class="calendar-controls">
                             <button onclick="changeMonth(-1)">◀</button>
                             <span id="calendarTitle"></span>
@@ -65,6 +66,9 @@
                     </div>
                     <div id="calendarGrid" class="calendar-grid"></div>
                 </section>
+
+                <section class="control-panel">
+<h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>記録を登録する</h3>
 
                 <label for="region">エリア選択:</label>
                 <select id="region" name="region">
@@ -93,6 +97,7 @@
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
                 <button onclick="saveData()">データを保存</button>
+</section>
                 <br>
                 <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
                 <hr class="divider">
@@ -110,8 +115,8 @@
                 <div>
                     <button onclick="kakusu2()">非表示</button>
                 </div>
-                <input type="text" id="castleSearch" class="search-box" placeholder="🔍 城名で検索（表示中のリストを絞り込み）">
-                <div id="savedData"></div>
+                <input type="text" id="castleSearch" class="search-box" placeholder="<span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></span>城名で検索（表示中のリストを絞り込み）">
+                <div id="savedData"><div class="skeleton-item"></div><div class="skeleton-item"></div><div class="skeleton-item"></div><div class="skeleton-item"></div></div>
                 <div style="margin: 30px 0;"></div> <!-- 縦の隙間 -->
 
                 <!--  
@@ -125,7 +130,7 @@
 
                 <section class="admin-panel">
                     <div class="panel-header">
-                        <h3>⚙️ データ管理</h3>
+                        <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>データ管理</h3>
                     </div>
 
                     <div class="admin-sub-section">
@@ -185,5 +190,5 @@
                     font-size: 1.5rem;
                     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
                     z-index: 1000;
-                ">🏠</a>
+                "><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
 </body>

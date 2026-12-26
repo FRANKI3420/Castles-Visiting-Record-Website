@@ -5,7 +5,7 @@ const DOWNLOAD_NAME = 'goshoin.csv';
 const LABEL = '空港';
 const ICON_DEFAULT = 'img/kuukou.png';
 const ICON_DONE = 'img/hono.png';
-const BADGE_ICON = '✈️';
+const BADGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
 const LIST_TITLE = '未取得の御翔印一覧';
 const DELETE_TITLE = '削除する御翔印の選択';
 const ITEM_NAME = '御翔印';

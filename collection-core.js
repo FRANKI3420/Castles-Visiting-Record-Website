@@ -4,6 +4,9 @@
    設定: STORAGE_KEY / csvFileName / DOWNLOAD_NAME / LABEL / ICON_DEFAULT / ICON_DONE /
          BADGE_ICON / LIST_TITLE / DELETE_TITLE / ITEM_NAME / HEADER_CLASS / ITEM_CLASS / CHECK_PREFIX */
 
+// common.js が読めていない場合の保険（通常は common.js の showToast を使う）
+if (typeof showToast === "undefined") { var showToast = function (m) { alert(m); }; }
+
 
 document.addEventListener("DOMContentLoaded", function () {
     const toggleButton = document.getElementById("toggleButton");
@@ -213,14 +216,14 @@ function parseCSV2(csv) {
 }
 
 
-function saveData() {
+async function saveData() {
     const selectedCastle = document.getElementById("catsle").value;
     // const selectedDate = document.getElementById("selectedDate").value;
     // 入力されているかをチェック
     // if (selectedCastle.trim() === '' || selectedDate.trim() === '') {
     if (selectedCastle.trim() === '') {
         // どちらかの入力が空の場合はエラーメッセージを表示するなどの処理を行う
-        alert(LABEL + 'が入力されていません。');
+        showToast(LABEL + 'が入力されていません。', { type: 'error' });
         return;
     }
 
@@ -231,6 +234,7 @@ function saveData() {
     console.log("date:", selectedDate);
 
 
+    const beforeSave = localStorage.getItem(STORAGE_KEY);
     // ローカルストレージから既存のデータを取得
     let storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
@@ -239,7 +243,7 @@ function saveData() {
 
     if (existingIndex !== -1) {
         // すでに存在する場合は確認メッセージを表示
-        const confirmOverwrite = confirm("この" + LABEL + "はすでに保存されています。上書きしますか？");
+        const confirmOverwrite = await CastleUI.confirm("この" + LABEL + "はすでに保存されています。上書きしますか？", { okLabel: "上書きする" });
 
         if (!confirmOverwrite) {
             return; // 上書きしない場合は処理を中止
@@ -265,6 +269,16 @@ function saveData() {
 
     displayStoredData();
     updateCastlePicker();
+    showToast("データが保存されました", {
+        actionLabel: "元に戻す",
+        onAction: function () {
+            if (beforeSave === null) localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, beforeSave);
+            displayStoredData();
+            displayRecords();
+            if (window.CastleShared) CastleShared.refresh();
+        }
+    });
     console.log("データが保存されました:", storedData);
     displayRecords();
 
@@ -307,12 +321,17 @@ async function displayStoredData() {
         </div>
         <div class="card-status-msg">
             現在の取得率: <strong>${completionRate}%</strong>
-            ${completionRate === 100 ? '<span style="color: #d32f2f; font-weight: bold;"> 🎉 コンプリート！</span>' : ''}
+            ${completionRate === 100 ? '<span style="color: #d32f2f; font-weight: bold;"> コンプリート！</span>' : ''}
         </div>
     </div>
     `;
 
     savedDataDiv.innerHTML = statsHtml;
+    if (storedData.length === 0) {
+        savedDataDiv.innerHTML += '<div class="empty-state">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-9H2.8V8.2h2.7V5.6h2.9v2.6h2.4V5.6h2.4v2.6h2.4V5.6h2.9v2.6h2.7V12H20v9"/><path d="M10 21v-3.6a2 2 0 0 1 4 0V21"/></svg>' +
+            '<p>まだ記録がありません</p><p>右下の「記録する」から最初の1件を登録してみてください</p></div>';
+    }
 
     // 5. 取得済みリストの表示
     storedData.forEach(function (data) {
@@ -381,7 +400,7 @@ function moveToCastleLocation(clickedCastleName) {
 
         }, 3000);
     } else {
-        alert(`${clickedCastleName} の位置情報が見つかりませんでした。`);
+        showToast(`${clickedCastleName} の位置情報が見つかりませんでした。`, { type: 'error' });
     }
 }
 
@@ -398,8 +417,8 @@ function convertToCSV(dataArray) {
     return csvArray.map(row => row.join(',')).join('\n');
 }
 
-function outputCSV() {
-    const confirmation = confirm('csv形式でデータを出力しますか');
+async function outputCSV() {
+    const confirmation = await CastleUI.confirm('csv形式でデータを出力しますか', { okLabel: '出力する' });
     if (confirmation) {
 
 
@@ -445,7 +464,7 @@ function inputCSV() {
     const file = fileInput.files[0];
 
     if (!file) {
-        alert('CSVファイルを選択してください。');
+        showToast('CSVファイルを選択してください。', { type: 'error' });
         return;
     }
 
@@ -456,7 +475,7 @@ function inputCSV() {
         displayData(parsedData);
     };
     reader.onerror = function () {
-        alert('ファイルを読み込む際にエラーが発生しました。');
+        showToast('ファイルを読み込む際にエラーが発生しました。', { type: 'error' });
     };
     reader.readAsText(file, 'UTF-8');
     // ファイルが選ばれた後にボタンを表示
@@ -486,8 +505,10 @@ function displayData(data) {
 
 function addData() {
     // 追加データを表示する処理
-    alert(parsedData.map(item => `${item.id}, ${LABEL}: ${item.name}`).join('\n'));
-    alert("データが追加されました。");
+    const addedCount = parsedData.filter(item =>
+        !(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).some(existingItem => existingItem.castleName === item.name)
+    ).length;
+    showToast(addedCount > 0 ? `データを${addedCount}件追加しました。` : "追加するデータがありませんでした。");
 
     const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
@@ -583,11 +604,23 @@ function kakusu3() {
 }
 
 
-function reset() {
-    const confirmation = confirm('ローカルストレージに保存されたデータをリセットします。よろしいですか？');
+async function reset() {
+    const snapshot = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const confirmation = await CastleUI.confirm('保存されたデータをすべてリセットします。よろしいですか？', { okLabel: 'リセットする', danger: true });
     if (confirmation) {
         localStorage.removeItem(STORAGE_KEY); // 特定のキーに関連付けられたデータを削除
-        alert('データがリセットされました。'); // リセット完了のメッセージを表示
+        // リセット完了をトーストで知らせ、元に戻すこともできる
+        showToast('データがリセットされました。', {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+                markers = [];
+                loadCSV();
+                refreshCastleList();
+                displayStoredData();
+                displayRecords();
+            }
+        });
     }
     markers = [];
     loadCSV();
@@ -802,20 +835,23 @@ function getRcordList() {
     recordListDiv.innerHTML = html;
 }
 
-function remove() {
+async function remove() {
     const checkboxes = Array.from(document.querySelectorAll("input[type='checkbox']:checked")); // 配列に変換
     if (checkboxes.length === 0) {
-        alert("削除する記録を選択してください。");
+        showToast("削除する記録を選択してください。", { type: 'error' });
         return;
     }
 
-    const confirmation = confirm('選択された記録を削除しますか？');
+    const confirmation = await CastleUI.confirm('選択された記録を削除しますか？', { okLabel: '削除する', danger: true });
     if (confirmation) {
         // ローカルストレージから既存データを取得
         const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
         // チェックボックスで選択された空港を取得
         const selectedValues = checkboxes.map(checkbox => checkbox.value);
+
+        // 元に戻す用に、消す記録を取っておく
+        const deleted = storedData.filter(record => selectedValues.includes(record.castleName));
 
         // 選択された空港を除外して新しいデータを作成
         const updatedData = storedData.filter(record => !selectedValues.includes(record.castleName));
@@ -843,7 +879,21 @@ function remove() {
         displayRecords();
         displayStoredData();
 
-        alert("選択した記録が削除されました。");
+        // 削除完了をトーストで知らせ、元に戻すこともできる
+        showToast(`${deleted.length}件の記録を削除しました。`, {
+            actionLabel: '元に戻す',
+            onAction: function () {
+                const current = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                deleted.forEach(function (rec) {
+                    if (!current.some(function (c) { return c.castleName === rec.castleName; })) current.push(rec);
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+                deleted.forEach(function (rec) { markerChangeColor(rec.castleName); });
+                refreshCastleList();
+                displayRecords();
+                displayStoredData();
+            }
+        });
     }
 }
 

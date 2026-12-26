@@ -52,7 +52,7 @@ document.getElementById("region").addEventListener("change", function () {
     // 選択肢がない場合のメッセージ
     if (castleSelect.options.length === 1 && selectedRegion !== "未選択") {
         const option = document.createElement("option");
-        option.textContent = "このエリアは全制覇！🎉";
+        option.textContent = "このエリアは全制覇！";
         option.disabled = true;
         castleSelect.appendChild(option);
     }
@@ -157,7 +157,7 @@ function createVisitChart(storedData) {
     });
 }
 
-function saveData() {
+async function saveData() {
     const selectedCastle = document.getElementById("catsle").value;
     const selectedDate = document.getElementById("selectedDate").value;
     // 入力されているかをチェック
@@ -173,6 +173,7 @@ function saveData() {
     console.log("date:", selectedDate);
 
 
+    const beforeSave = localStorage.getItem(STORAGE_KEY);
     // ローカルストレージから既存のデータを取得
     let storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
@@ -181,7 +182,7 @@ function saveData() {
 
     if (existingIndex !== -1) {
         // すでに存在する場合は確認メッセージを表示
-        const confirmOverwrite = confirm("この城名はすでに保存されています。上書きしますか？");
+        const confirmOverwrite = await CastleUI.confirm("この城名はすでに保存されています。上書きしますか？", { okLabel: "上書きする" });
 
         if (!confirmOverwrite) {
             return; // 上書きしない場合は処理を中止
@@ -211,7 +212,16 @@ function saveData() {
     displayStoredData();
     document.getElementById("region").dispatchEvent(new Event('change'));
 
-    showToast("データが保存されました");
+    showToast("データが保存されました", {
+        actionLabel: "元に戻す",
+        onAction: function () {
+            if (beforeSave === null) localStorage.removeItem(STORAGE_KEY);
+            else localStorage.setItem(STORAGE_KEY, beforeSave);
+            displayStoredData();
+            displayRecords();
+            if (window.CastleShared) CastleShared.refresh();
+        }
+    });
     console.log("データが保存されました:", storedData);
     displayRecords();
     createVisitChart(storedData);
@@ -242,12 +252,17 @@ function displayStoredData() {
             <div class="progress-bar-fill" style="width: ${percentage}%"></div>
         </div>
         <div class="stats-footer">
-        達成率: ${percentage}% ${percentage === 100 ? '🎉 全制覇！' : ''}
+        達成率: ${percentage}% ${percentage === 100 ? '全制覇！' : ''}
         </div>
         </div>
         `;
 
     savedDataDiv.innerHTML = statsHtml;
+    if (storedData.length === 0) {
+        savedDataDiv.innerHTML += '<div class="empty-state">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-9H2.8V8.2h2.7V5.6h2.9v2.6h2.4V5.6h2.4v2.6h2.4V5.6h2.9v2.6h2.7V12H20v9"/><path d="M10 21v-3.6a2 2 0 0 1 4 0V21"/></svg>' +
+            '<p>まだ記録がありません</p><p>右下の「記録する」から最初の1件を登録してみてください</p></div>';
+    }
 
     createVisitChart(storedData);
     // displayStoredData と displayStoredData2 両方のループ内を修正
@@ -298,7 +313,7 @@ function displayStoredData2() {
             <div class="progress-bar-fill" style="width: ${percentage}%"></div>
         </div>
         <div class="stats-footer">
-            達成率: ${percentage}% ${percentage === 100 ? '🎉 全制覇！' : ''}
+            達成率: ${percentage}% ${percentage === 100 ? '全制覇！' : ''}
         </div>
     </div>
 `;
@@ -337,8 +352,8 @@ function convertToCSV(dataArray) {
     return csvArray.map(row => row.join(',')).join('\n');
 }
 
-function outputCSV() {
-    const confirmation = confirm('csv形式でデータを出力しますか');
+async function outputCSV() {
+    const confirmation = await CastleUI.confirm('csv形式でデータを出力しますか', { okLabel: '出力する' });
     if (confirmation) {
 
         // ローカルストレージからデータを取得
@@ -536,9 +551,9 @@ function getRcordList(storageKey = STORAGE_KEY, title = "日本100名城") {
     recordListDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-function reset() {
+async function reset() {
     const snapshot = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    const confirmation = confirm('ローカルストレージに保存されたデータをリセットします。よろしいですか？');
+    const confirmation = await CastleUI.confirm('保存されたデータをすべてリセットします。よろしいですか？', { okLabel: 'リセットする', danger: true });
     if (confirmation) {
         localStorage.removeItem(STORAGE_KEY); // 特定のキーに関連付けられたデータを削除
         // リセット完了をトーストで知らせ、元に戻すこともできる
@@ -794,14 +809,14 @@ function displayRecords() {
 }
 
 
-function remove() {
+async function remove() {
     const checkboxes = Array.from(document.querySelectorAll("input[type='checkbox']:checked")); // 配列に変換
     if (checkboxes.length === 0) {
         showToast("削除する記録を選択してください。", { type: 'error' });
         return;
     }
 
-    const confirmation = confirm('選択された記録を削除しますか？');
+    const confirmation = await CastleUI.confirm('選択された記録を削除しますか？', { okLabel: '削除する', danger: true });
     if (confirmation) {
         // ローカルストレージから既存データを取得
         const storedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
