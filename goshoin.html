@@ -8,7 +8,7 @@
     <title>御翔印取得記録サイト</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="style.css?v=23">
 </head>
 
 <body>
@@ -50,7 +50,7 @@
             <div style="margin: 10px 0;"></div> -->
 
             <section class="control-panel">
-<h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>記録を登録する</h3>
+<h3><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>記録を登録する</h3>
 
             <label for="catsle">空港選択:</label>
             <select id="catsle" name="catsle">
@@ -66,7 +66,7 @@
             <div style="margin: 10px 0;"></div> <!-- 縦の隙間 -->
 
             <div class="panel-header">
-                <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span>訪問データの表示</h3>
+                <h3><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span>訪問データの表示</h3>
             </div>
 
             <button onclick="displayStoredData()">保存データを表示</button>
@@ -78,7 +78,7 @@
 
             <section class="unvisited-panel">
                 <div class="panel-header">
-                    <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>未取得の御翔印</h3>
+                    <h3><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>未取得の御翔印</h3>
                 </div>
                 <button id="btn-toggle-unvisited" onclick="toggleUnvisitedList()" class="btn-outline full-width">
                     未取得の御翔印を表示
@@ -88,7 +88,7 @@
 
             <section class="admin-panel">
                 <div class="panel-header">
-                    <h3><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>データ管理</h3>
+                    <h3><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>データ管理</h3>
                 </div>
 
                 <div class="admin-sub-section">
@@ -123,9 +123,9 @@
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-    <script src="common.js"></script>
-    <script src="collection-core.js"></script>
-    <script src="goshoin.js"></script>
+    <script src="common.js?v=23"></script>
+    <script src="collection-core.js?v=23"></script>
+    <script src="goshoin.js?v=23"></script>
     <a href="index.html" style="
             position: fixed;
             bottom: 20px;
@@ -142,5 +142,5 @@
             font-size: 1.5rem;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             z-index: 1000;
-        "><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
+        "><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
 </body>

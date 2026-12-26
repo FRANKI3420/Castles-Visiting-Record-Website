@@ -263,7 +263,7 @@ window.CastleUI.confirm = function (message, options) {
             groups[region].push({ id: id, name: master[id] });
         });
         const total = order.reduce(function (sum, r) { return sum + groups[r].length; }, 0);
-        const flagIcon = '<span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>';
+        const flagIcon = '<span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3L17 11H6"/><path d="M3.5 21h5"/></svg></span>';
         let html = "<div class='panel-header'><h3>" + flagIcon + esc(title) + "</h3></div>" +
             "<p class='remaining-count'>残り <span>" + total + "</span> " + esc(unit) + "</p>";
         order.forEach(function (region) {
@@ -340,7 +340,7 @@ window.CastleUI.confirm = function (message, options) {
         "body{padding-bottom:60px}"
     ].join("");
     function ic(paths) {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
     }
     var TABS = [
         { href: "index.html", label: "ポータル", icon: ic('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>') },
@@ -397,7 +397,7 @@ window.CastleUI.confirm = function (message, options) {
         var fab = document.createElement("button");
         fab.type = "button";
         fab.className = "fab-record";
-        fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>記録する</span>';
+        fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>記録する</span>';
         document.body.appendChild(fab);
 
         function open() {

@@ -8,7 +8,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#34495e">
     <link rel="apple-touch-icon" href="img/siro.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=23">
     <style>
         .trip-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
         .trip-controls button { padding: 8px 14px; border-radius: 999px; border: 1px solid #444; background: #252525; color: #f0f0f0; cursor: pointer; }
@@ -32,7 +32,7 @@
 <body>
     <div class="content" style="max-width: 900px; margin: 0 auto; padding: 16px;">
         <header>
-            <h2><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3.5 13h17"/></svg></span>旅サマリー</h2>
+            <h2><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3.5 13h17"/></svg></span>旅サマリー</h2>
             <p style="color:#9e9e9e; font-size:0.9rem;">登城日の間隔が2日以内なら同じ旅としてまとめています（100名城＋続100名城）。</p>
 
             <div class="trip-controls">
@@ -49,14 +49,14 @@
         </header>
     </div>
 
-    <script src="common.js"></script>
-    <script src="trips.js"></script>
+    <script src="common.js?v=23"></script>
+    <script src="trips.js?v=23"></script>
     <a href="index.html" style="
         position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
         background-color: #34495e; color: white; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
         text-decoration: none; font-size: 1.5rem;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000;"><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000;"><span class="h-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span></a>
 </body>
 
 </html>

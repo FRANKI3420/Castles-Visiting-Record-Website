@@ -7,7 +7,7 @@ const NAME_FIELD = 'towerName';
 const SELECT_ID = 'tower';
 const ITEM_LABEL = 'タワーメダル';
 const NAME_LABEL = 'タワー名';
-const BADGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 9L5 3h5l2 4 2-4h5l-3.5 6"/></svg>';
+const BADGE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8.5 9L5 3h5l2 4 2-4h5l-3.5 6"/></svg>';
 const BADGE_LABEL = 'TOWER COLLECTION';
 const CSV_HEADER = ['タワーID', 'タワー名'];
 const ICON_DEFAULT = 'img/medaru.png';
