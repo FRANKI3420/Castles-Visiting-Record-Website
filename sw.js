@@ -1,5 +1,5 @@
 /* マイ記録サイト Service Worker: ページ本体はネットワーク優先、静的資産はキャッシュ併用 */
-const CACHE_NAME = "castle-records-v24";
+const CACHE_NAME = "castle-records-v25";
 const CORE = ["./", "./index.html", "./style.css", "./common.js", "./trips.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
     event.respondWith(
-        fetch(event.request)
+        fetch(event.request, { cache: "no-cache" })
             .then((response) => {
                 const copy = response.clone();
                 caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
