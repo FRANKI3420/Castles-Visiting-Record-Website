@@ -1,6 +1,6 @@
 /* マイ記録サイト Service Worker: ページ本体はネットワーク優先、静的資産はキャッシュ併用 */
-const CACHE_NAME = "castle-records-v26";
-const CORE = ["./", "./index.html", "./style.css", "./common.js", "./trips.html", "./manifest.json"];
+const CACHE_NAME = "castle-records-v27";
+const CORE = ["./", "./index.html", "./style.css", "./common.js", "./trips.html", "./jingu.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil(

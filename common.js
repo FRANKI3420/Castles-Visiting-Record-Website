@@ -361,7 +361,8 @@ window.CastleUI.confirm = function (message, options) {
             "castle-medal.html": "index.html",
             "tower.html": "index.html",
             "goshoin.html": "index.html",
-            "gokain.html": "index.html"
+            "gokain.html": "index.html",
+            "jingu.html": "index.html"
         };
         if (TAB_OF[cur]) cur = TAB_OF[cur];
         var nav = document.createElement("nav");

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#121212">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神宮御朱印記録</title>
+    <link rel="stylesheet" type="text/css" href="style.css?v=25">
+</head>
+
+<body>
+    <div class="content" id="content">
+        <header>
+            <h1>神宮御朱印記録</h1>
+
+            <section class="jingu-stats" aria-label="進捗">
+                <div class="jingu-stats-main">
+                    <span class="jingu-stats-label">JINGU GOSHUIN</span>
+                    <span class="jingu-stats-number"><strong id="jinguCount">0</strong> / 25 <small>か所</small></span>
+                </div>
+                <div class="jingu-stats-sub">
+                    <span>達成率 <strong id="jinguRate">0%</strong></span>
+                    <span>本則（新日吉神宮を除く） <strong id="jinguCoreCount">0 / 24</strong></span>
+                </div>
+                <div class="progress-bar-bg jingu-progress-bg">
+                    <div class="progress-bar-fill" id="jinguProgressFill" style="width:0%"></div>
+                </div>
+            </section>
+
+            <section class="jingu-controls" aria-label="絞り込み">
+                <input type="search" id="jinguSearch" class="jingu-search" placeholder="神宮名・都道府県で検索" aria-label="神宮名・都道府県で検索">
+                <div class="jingu-filter-row">
+                    <div class="jingu-chips" role="group" aria-label="状態">
+                        <button type="button" class="jingu-chip active" data-status="all">すべて</button>
+                        <button type="button" class="jingu-chip" data-status="todo">未記録</button>
+                        <button type="button" class="jingu-chip" data-status="done">記録済み</button>
+                    </div>
+                    <select id="jinguRegion" aria-label="地域">
+                        <option value="">全地域</option>
+                        <option value="北海道・関東">北海道・関東</option>
+                        <option value="北陸・東海">北陸・東海</option>
+                        <option value="関西">関西</option>
+                        <option value="中国・九州">中国・九州</option>
+                    </select>
+                    <button type="button" id="jinguClear" class="btn-outline jingu-clear">解除</button>
+                </div>
+            </section>
+
+            <main id="jinguList" aria-live="polite"></main>
+
+            <details class="jingu-note">
+                <summary>数え方について</summary>
+                <p>一般に「神宮24社」と言われる数え方は、伊勢神宮を1社、日前神宮と國懸神宮を2社とし、神社本庁に属さない新日吉神宮を除いたものです。</p>
+                <p>このページは御朱印を受ける単位で、伊勢神宮を外宮・内宮の2件、日前神宮・國懸神宮を1件とし、新日吉神宮を番外候補として含めた25件です。</p>
+                <p>東京大神宮などの「大神宮」、出雲大神宮、地域で神宮と名乗る社、伊勢神宮の別宮5か所は入れていません。</p>
+            </details>
+        </header>
+    </div>
+
+    <div class="sheet-wrap" id="jinguSheetWrap" aria-hidden="true">
+        <div class="sheet-backdrop" id="jinguSheetBackdrop"></div>
+        <div class="sheet jingu-sheet" role="dialog" aria-modal="true" aria-labelledby="jinguSheetTitle">
+            <div class="sheet-grab"></div>
+            <button type="button" class="sheet-close" id="jinguSheetClose" aria-label="閉じる">×</button>
+            <h2 id="jinguSheetTitle"></h2>
+            <p class="jingu-sheet-meta" id="jinguSheetMeta"></p>
+            <p class="jingu-sheet-note" id="jinguSheetNote"></p>
+            <label class="jingu-field">
+                <span>受けた日</span>
+                <input type="date" id="jinguDate">
+            </label>
+            <label class="jingu-field">
+                <span>メモ</span>
+                <textarea id="jinguMemo" rows="3" placeholder="任意"></textarea>
+            </label>
+            <button type="button" class="sheet-btn sheet-ok" id="jinguSave">記録を保存</button>
+            <button type="button" class="sheet-btn sheet-danger" id="jinguDelete" style="display:none">記録を取り消す</button>
+        </div>
+    </div>
+
+    <script src="common.js?v=25"></script>
+    <script src="jingu.js?v=25"></script>
+</body>
+
+</html>

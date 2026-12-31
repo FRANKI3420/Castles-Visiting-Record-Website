@@ -48,7 +48,8 @@ async function uploadToDrive() {
         "storedData5": "御翔印取得記録.json",
         "storedData6": "城メダル取得記録.json",
         "storedData7": "御菓印取得記録.json",
-        "storedData8": "全国タワーメダル取得記録.json"
+        "storedData8": "全国タワーメダル取得記録.json",
+        "storedData9": "神宮御朱印記録.json"
     };
 
     let successCount = 0;

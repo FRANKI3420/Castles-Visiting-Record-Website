@@ -1386,3 +1386,71 @@ body.sheet-open { overflow: hidden; }
     .skeleton-item { animation: none; }
 }
 .badge-icon svg { width: 34px; height: 34px; color: var(--ds-accent-2); }
+
+/* --- 神宮御朱印記録 (2026-12-31) --- */
+.jingu-stats {
+    background: var(--ds-surface); border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius); padding: 16px; margin: 12px 0;
+}
+.jingu-stats-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.jingu-stats-label { color: var(--ds-sub); font-size: .72rem; letter-spacing: .14em; font-weight: bold; }
+.jingu-stats-number { color: var(--ds-text); font-size: 1.05rem; white-space: nowrap; }
+.jingu-stats-number strong { font-size: 1.7rem; color: var(--ds-accent-2); }
+.jingu-stats-sub {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px;
+    color: var(--ds-sub); font-size: .88rem;
+}
+.jingu-stats-sub strong { color: var(--ds-text); }
+.jingu-progress-bg { margin-top: 12px; height: 8px; border-radius: 999px; overflow: hidden; }
+.jingu-progress-bg .progress-bar-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+.jingu-controls { margin: 12px 0 4px; }
+.jingu-search { width: 100%; }
+.jingu-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.jingu-chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.jingu-chip {
+    padding: 8px 14px; border-radius: 999px; min-height: 38px;
+    background: var(--ds-surface); color: var(--ds-sub); border: 1px solid var(--ds-border);
+}
+.jingu-chip.active { background: var(--ds-accent); border-color: var(--ds-accent); color: #fff; font-weight: bold; }
+.jingu-filter-row select { flex: 1; min-width: 130px; }
+.jingu-clear { padding: 8px 14px; min-height: 38px; }
+.jingu-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+@media (min-width: 720px) { .jingu-grid { grid-template-columns: 1fr 1fr; } }
+.jingu-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    background: var(--ds-surface); border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-s); padding: 12px; color: var(--ds-text);
+    animation: fade-up .35s ease both;
+}
+.jingu-item:hover { background: var(--ds-surface-2); }
+.jingu-item.done { border-color: rgba(139, 195, 74, .55); }
+.jingu-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.jingu-item-name { font-weight: bold; line-height: 1.35; }
+.jingu-item-sub { color: var(--ds-sub); font-size: .82rem; }
+.jingu-item-memo { color: var(--ds-sub); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jingu-extra-badge {
+    display: inline-block; vertical-align: 1px; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255, 179, 0, .16); color: var(--ds-gold); font-size: .68rem; font-weight: bold;
+}
+.jingu-status { flex-shrink: 0; text-align: right; font-size: .82rem; font-weight: bold; }
+.jingu-status small { display: block; font-weight: normal; color: var(--ds-sub); margin-top: 2px; }
+.jingu-status.done { color: var(--ds-accent-2); }
+.jingu-status.todo { color: var(--ds-sub); }
+.jingu-note {
+    background: var(--ds-surface); border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius); padding: 12px 16px; margin: 18px 0 24px;
+    color: var(--ds-sub); font-size: .9rem; line-height: 1.7;
+}
+.jingu-note summary { color: var(--ds-text); font-weight: bold; cursor: pointer; }
+.jingu-sheet h2 { margin: 4px 36px 6px 0; font-size: 1.15rem; line-height: 1.4; }
+.jingu-sheet-meta { color: var(--ds-sub); font-size: .88rem; line-height: 1.6; margin: 0 0 8px; }
+.jingu-sheet-note { color: var(--ds-gold); font-size: .88rem; line-height: 1.6; margin: 0 0 8px; }
+.jingu-field { display: block; margin-top: 14px; }
+.jingu-field span { display: block; color: var(--ds-sub); font-size: .85rem; font-weight: bold; margin-bottom: 6px; }
+.jingu-field input, .jingu-field textarea { width: 100%; box-sizing: border-box; }
+.jingu-field textarea {
+    background: var(--ds-surface-2); color: var(--ds-text);
+    border: 1px solid var(--ds-border); border-radius: var(--ds-radius-s);
+    padding: 10px 12px; font-size: 1rem; font-family: var(--ds-font); resize: vertical;
+}
+.jingu-field textarea:focus { outline: none; border-color: var(--ds-accent-2); box-shadow: 0 0 0 3px rgba(139, 195, 74, .25); }
