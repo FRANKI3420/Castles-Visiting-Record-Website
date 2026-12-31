@@ -100,7 +100,10 @@
             + "<span>" + esc(j.pref) + " " + esc(j.city) + "</span><br>"
             + "<span>" + (rec ? "記録済み" + (rec.date ? "（" + esc(fmtDate(rec.date)) + "）" : "") : "未記録") + "</span>"
             + '<button type="button" onclick="openJinguSheet(' + j.id + ')">'
-            + (rec ? "記録を見る・直す" : "記録する") + "</button></div>";
+            + (rec ? "記録を見る・直す" : "記録する") + "</button>"
+            + '<a href="https://www.google.com/maps/search/?api=1&query='
+            + encodeURIComponent(j.name + " " + j.pref + j.city)
+            + '" target="_blank" rel="noopener">Googleマップで開く</a></div>';
     }
 
     function updateMarkers(mapRecords) {

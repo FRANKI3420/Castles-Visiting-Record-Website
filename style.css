@@ -1500,3 +1500,8 @@ body.sheet-open { overflow: hidden; }
     .jingu-chip { flex: 1; }
     .jingu-filter-row select { flex: 1; }
 }
+.jingu-popup a {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 7px 10px;
+    background: #34495e; color: #fff; border-radius: 6px; text-align: center;
+    text-decoration: none; font-size: .9em;
+}
