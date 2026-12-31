@@ -1454,3 +1454,28 @@ body.sheet-open { overflow: hidden; }
     padding: 10px 12px; font-size: 1rem; font-family: var(--ds-font); resize: vertical;
 }
 .jingu-field textarea:focus { outline: none; border-color: var(--ds-accent-2); box-shadow: 0 0 0 3px rgba(139, 195, 74, .25); }
+
+/* 神宮御朱印の地図マーカー */
+.jingu-map-legend { color: var(--ds-sub); font-size: .82rem; margin: 8px 2px 0; }
+.jingu-legend-dot {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    vertical-align: -1px; margin-right: 5px; border: 2px solid #fff;
+}
+.jingu-legend-dot.todo { background: #757575; }
+.jingu-legend-dot.done { background: #e05252; }
+.jingu-marker {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg); border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.45); color: #fff;
+}
+.jingu-marker.todo { background: #757575; }
+.jingu-marker.done { background: #e05252; }
+.jingu-marker svg { width: 17px; height: 17px; transform: rotate(45deg); }
+.jingu-popup { min-width: 150px; }
+.jingu-popup strong { display: block; margin-bottom: 3px; }
+.jingu-popup span { color: #555; font-size: .85em; }
+.jingu-popup button {
+    display: block; width: 100%; margin-top: 8px; padding: 7px 10px;
+    background: #4caf50; color: #fff; border: none; border-radius: 6px; cursor: pointer;
+}

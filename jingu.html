@@ -6,13 +6,22 @@
     <meta name="theme-color" content="#121212">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>神宮御朱印記録</title>
-    <link rel="stylesheet" type="text/css" href="style.css?v=25">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" type="text/css" href="style.css?v=26">
 </head>
 
 <body>
+    <h1>神宮御朱印記録</h1>
+    <div class="mapzone" id="mapzone">
+        <button type="button" id="jinguCurrentLocation">現在地へ</button>
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
+        <p class="jingu-map-legend"><span class="jingu-legend-dot todo"></span>未記録　<span class="jingu-legend-dot done"></span>記録済み</p>
+    </div>
+
     <div class="content" id="content">
         <header>
-            <h1>神宮御朱印記録</h1>
 
             <section class="jingu-stats" aria-label="進捗">
                 <div class="jingu-stats-main">
@@ -79,8 +88,9 @@
         </div>
     </div>
 
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="common.js?v=25"></script>
-    <script src="jingu.js?v=25"></script>
+    <script src="jingu.js?v=26"></script>
 </body>
 
 </html>
